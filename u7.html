@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing - U7 Segmentación y Cobertura | UCES</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:#fafafa;color:#1a1a1a;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e5e5e5;padding:12px 0}
+.nav-inner{max-width:780px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-title{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:20px;overflow-x:auto;font-size:13px}
+.nav-links a{color:#666;text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav-links a:hover{color:#1a1a1a}
+.container{max-width:780px;margin:0 auto;padding:90px 32px 80px}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;color:#1a1a1a;line-height:1.2}
+.subtitle{color:#666;font-size:15px;margin-bottom:40px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:56px 0 16px;color:#1a1a1a;line-height:1.3;padding-top:24px;border-top:1px solid #e5e5e5}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px;color:#1a1a1a}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;color:#1a1a1a}
+p{margin:10px 0;color:#333}
+strong{color:#1a1a1a;font-weight:600}
+em{color:#333}
+ul,ol{margin:10px 0;padding-left:22px;color:#333}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:2px solid #1a1a1a;color:#555;font-style:italic}
+blockquote .author{display:block;margin-top:8px;font-size:13px;color:#888;font-style:normal;font-weight:500}
+.box{border:1px solid #e5e5e5;padding:16px 20px;margin:16px 0;background:#fff;border-radius:2px}
+.box h4{margin-top:0}
+.highlight{background:#f5f5f5;padding:16px 20px;margin:16px 0;border-left:2px solid #1a1a1a;border-radius:2px}
+.highlight p:first-child{margin-top:0}.highlight p:last-child{margin-bottom:0}
+.highlight .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:6px;display:block}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;border:1px solid #e5e5e5;background:#fff}
+th{background:#f5f5f5;text-align:left;padding:10px 12px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#1a1a1a;border-bottom:1px solid #e5e5e5}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top;color:#333}
+tr:last-child td{border-bottom:none}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid #e5e5e5;color:#888;font-size:13px;text-align:center}
+.quiz-section{margin:32px 0;border:1px solid #e5e5e5;padding:24px;background:#fff;border-radius:2px}
+.quiz-section h3{margin-top:0;margin-bottom:20px}
+.quiz-q{margin-bottom:20px}
+.quiz-q p{font-weight:600;color:#1a1a1a;margin-bottom:10px}
+.quiz-options label{display:block;padding:8px 12px;margin:4px 0;border:1px solid #e5e5e5;cursor:pointer;font-size:14px;color:#333;transition:background .1s}
+.quiz-options label:hover{background:#f5f5f5}
+.quiz-options input{margin-right:8px}
+.quiz-btn{display:inline-block;padding:10px 24px;background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.02em;margin-top:16px}
+.quiz-btn:hover{background:#333}
+.quiz-result{margin-top:16px;padding:12px 16px;display:none;background:#f5f5f5;border-left:2px solid #1a1a1a;font-size:14px}
+.q-feedback{font-size:13px;padding:6px 10px;margin-top:6px;display:none}
+.q-correct{background:#f0f0f0;border-left:2px solid #1a1a1a;color:#1a1a1a}
+.q-wrong{background:#f5f5f5;border-left:2px solid #888;color:#333}
+/* Comparison cards */
+.strat-card{border:1px solid #e5e5e5;padding:20px;background:#fff;margin:12px 0}
+.strat-card .tag{display:inline-block;padding:2px 10px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:#1a1a1a;color:#fff;margin-bottom:10px}
+.strat-card .tag.grey{background:#888}
+.strat-card .tag.light{background:#ccc;color:#1a1a1a}
+@media(max-width:640px){
+  body{font-size:15px}.container{padding:80px 20px 60px}.nav-inner{padding:0 20px;gap:12px}
+  .nav-links{gap:14px;font-size:12px}h1{font-size:26px}h2{font-size:20px;margin-top:40px}
+  h3{font-size:16px}table{font-size:13px}th,td{padding:8px 10px}.grid-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-title">Marketing · Parcial 2</div>
+    <div class="nav-links">
+      <a href="index.html">Parcial 1</a>
+      <a href="u5.html">U5</a>
+      <a href="u6.html">U6</a>
+      <a href="u7.html">U7</a>
+      <a href="u8.html">U8</a>
+      <a href="final.html">Final</a>
+      <a href="#estrategias">Estrategias</a>
+      <a href="#nodiferenciado">No diferenc.</a>
+      <a href="#diferenciado">Diferenciado</a>
+      <a href="#concentrado">Concentrado</a>
+      <a href="#comparacion">Comparación</a>
+      <a href="#quiz7">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>Unidad 7: Segmentación y Estrategias de Cobertura</h1>
+<p class="subtitle">UCES · Marketing · Apunte de cátedra</p>
+
+<div class="highlight" style="margin-top:32px">
+<span class="label">Temario</span>
+<p>Concepto de cobertura del mercado · Marketing no diferenciado · Marketing diferenciado · Marketing concentrado · Factores para elegir la estrategia · Comparación y casos reales.</p>
+</div>
+
+
+<h2 style="text-transform:uppercase;font-size:14px;letter-spacing:.12em;color:#888;margin-top:56px;border-top:none;padding-top:0;font-weight:600">Unidad 7</h2>
+
+
+<h2 id="estrategias">1. Estrategias de Cobertura del Mercado</h2>
+
+<p>Una vez que la empresa segmentó el mercado y evaluó los segmentos, debe decidir <strong>cuántos y cuáles segmentos atacar</strong>. La decisión de cobertura responde a esa pregunta. Hay tres estrategias principales.</p>
+
+<div class="highlight">
+<span class="label">Concepto previo: segmento de mercado</span>
+<p>Un segmento es un grupo de consumidores con necesidades, características o comportamientos similares que responden de manera similar a los estímulos de marketing. La estrategia de cobertura define cuántos de esos segmentos va a atender la empresa y cómo.</p>
+</div>
+
+<!-- SVG: Visual cobertura de mercado -->
+<div style="margin:24px 0;text-align:center">
+<svg width="520" height="160" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <!-- No diferenciado -->
+  <text x="86" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a" font-family="sans-serif">No diferenciado</text>
+  <rect x="20" y="25" width="132" height="30" fill="#e5e5e5" rx="2"/>
+  <rect x="20" y="60" width="132" height="30" fill="#e5e5e5" rx="2"/>
+  <rect x="20" y="95" width="132" height="30" fill="#e5e5e5" rx="2"/>
+  <rect x="20" y="130" width="132" height="26" fill="#1a1a1a" rx="2"/>
+  <text x="86" y="148" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">1 oferta para todos</text>
+  <!-- Diferenciado -->
+  <text x="260" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a" font-family="sans-serif">Diferenciado</text>
+  <rect x="194" y="25" width="132" height="30" fill="#666" rx="2"/>
+  <text x="260" y="45" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Segmento A - oferta A</text>
+  <rect x="194" y="60" width="132" height="30" fill="#888" rx="2"/>
+  <text x="260" y="80" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Segmento B - oferta B</text>
+  <rect x="194" y="95" width="132" height="30" fill="#aaa" rx="2"/>
+  <text x="260" y="115" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Segmento C - oferta C</text>
+  <rect x="194" y="130" width="132" height="26" fill="#1a1a1a" rx="2"/>
+  <text x="260" y="148" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">Oferta por segmento</text>
+  <!-- Concentrado -->
+  <text x="434" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#1a1a1a" font-family="sans-serif">Concentrado</text>
+  <rect x="368" y="25" width="132" height="30" fill="#e5e5e5" rx="2"/>
+  <rect x="368" y="60" width="132" height="30" fill="#1a1a1a" rx="2"/>
+  <text x="434" y="80" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Segmento elegido</text>
+  <rect x="368" y="95" width="132" height="30" fill="#e5e5e5" rx="2"/>
+  <rect x="368" y="130" width="132" height="26" fill="#1a1a1a" rx="2"/>
+  <text x="434" y="148" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">1 segmento foco</text>
+</svg>
+</div>
+
+
+<h2 id="nodiferenciado">2. Marketing No Diferenciado</h2>
+
+<div class="strat-card">
+<div class="tag">No diferenciado</div>
+<p><strong>Definición:</strong> la empresa ignora las diferencias entre segmentos y va al mercado con <strong>una sola oferta</strong> dirigida a todos los consumidores simultáneamente. Se basa en lo que es <strong>común</strong> a los consumidores, no en lo que los diferencia.</p>
+<h4>Caracteristicas principales</h4>
+<ul>
+<li>Oferta única, producto estandarizado, mensaje uniforme</li>
+<li>Apunta a captar el volumen máximo del mercado</li>
+<li>Basa su ventaja en <strong>economías de escala</strong> y costos bajos de producción y distribución</li>
+<li>Programas de marketing de distribución y comunicación masivos</li>
+</ul>
+<h4>Limitaciones</h4>
+<ul>
+<li>Dificultad para competir contra empresas especializadas en segmentos específicos</li>
+<li>La diversidad de consumidores hace difícil satisfacer a todos con una sola oferta</li>
+<li>Los segmentos pequeños con necesidades particulares quedan insatisfechos</li>
+</ul>
+</div>
+
+
+<h2 id="diferenciado">3. Marketing Diferenciado</h2>
+
+<div class="strat-card">
+<div class="tag grey">Diferenciado</div>
+<p><strong>Definición:</strong> la empresa decide operar en <strong>varios segmentos</strong> de mercado y diseña ofertas distintas para cada uno. Se reconocen las diferencias entre segmentos y se aprovechan.</p>
+<h4>Caracteristicas principales</h4>
+<ul>
+<li>Múltiples ofertas adaptadas a cada segmento objetivo</li>
+<li>Mayor cobertura total del mercado</li>
+<li>Mayor volumen de ventas por presencia en múltiples segmentos</li>
+<li>Permite construir posicionamientos diferenciados por segmento</li>
+</ul>
+<h4>Costos adicionales</h4>
+<ul>
+<li>Mayor costo de investigación y desarrollo (una oferta por segmento)</li>
+<li>Mayor costo de producción (series más cortas, menos economías de escala)</li>
+<li>Mayor costo de comunicación (campañas distintas)</li>
+<li>Mayor costo de gestión e inversión administrativa</li>
+</ul>
+<h4>Ejemplos del apunte</h4>
+<ul>
+<li><strong>Estée Lauder / Clinique:</strong> marcas del mismo grupo pero con posicionamientos y precios distintos por segmento</li>
+<li><strong>General Motors:</strong> distintas marcas (Chevrolet, Cadillac, etc.) para distintos segmentos de ingreso y estilo de vida</li>
+<li><strong>Gap Inc.:</strong> Gap (masivo), Banana Republic (premium) y Old Navy (precio bajo)</li>
+</ul>
+</div>
+
+
+<h2 id="concentrado">4. Marketing Concentrado</h2>
+
+<div class="strat-card">
+<div class="tag light">Concentrado</div>
+<p><strong>Definición:</strong> en lugar de cubrir una pequeña porción de muchos segmentos, la empresa busca <strong>cubrir una porción grande de uno o pocos segmentos</strong>. Estrategia ideal cuando los recursos son limitados.</p>
+<h4>Caracteristicas principales</h4>
+<ul>
+<li>Foco en un nicho o segmento específico</li>
+<li>Conocimiento profundo de las necesidades del segmento elegido</li>
+<li>Posibilidad de lograr una posición fuerte dentro del segmento</li>
+<li>Eficiencia en costos por especialización</li>
+</ul>
+<h4>Riesgo principal</h4>
+<ul>
+<li><strong>Dependencia de un solo segmento:</strong> si el segmento se achica, cambia o ingresa un competidor fuerte, la empresa queda muy expuesta. Mayor riesgo que el marketing diferenciado.</li>
+</ul>
+<h4>Ejemplo</h4>
+<p>Las empresas "niche players" que se especializan en un producto o cliente específico: fabricante de lentes para alta cirugía oftálmica, empresa de software para estudios jurídicos pequeños.</p>
+</div>
+
+
+<h2 id="comparacion">5. Comparación de Estrategias</h2>
+
+<table>
+<thead>
+<tr>
+  <th>Dimension</th>
+  <th>No diferenciado</th>
+  <th>Diferenciado</th>
+  <th>Concentrado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Segmentos atendidos</strong></td>
+  <td>Todos (uno)</td>
+  <td>Varios</td>
+  <td>Uno o pocos</td>
+</tr>
+<tr>
+  <td><strong>Oferta</strong></td>
+  <td>Única y estandarizada</td>
+  <td>Adaptada por segmento</td>
+  <td>Especializada en el nicho</td>
+</tr>
+<tr>
+  <td><strong>Costo de operación</strong></td>
+  <td>Bajo</td>
+  <td>Alto</td>
+  <td>Bajo-Moderado</td>
+</tr>
+<tr>
+  <td><strong>Riesgo</strong></td>
+  <td>Moderado</td>
+  <td>Bajo (diversificado)</td>
+  <td>Alto (dependencia)</td>
+</tr>
+<tr>
+  <td><strong>Ideal para...</strong></td>
+  <td>Commodities, empresas con economías de escala</td>
+  <td>Empresas con recursos para múltiples marcas</td>
+  <td>Empresas con recursos limitados o especializadas</td>
+</tr>
+</tbody>
+</table>
+
+<div class="highlight">
+<span class="label">Factores que condicionan la elección de estrategia</span>
+<p><strong>Recursos de la empresa:</strong> a menor presupuesto, conviene concentrarse. <strong>Homogeneidad del producto:</strong> productos uniformes (sal, acero) favorecen el no diferenciado. <strong>Etapa del ciclo de vida:</strong> al lanzar un producto nuevo puede ser conveniente ingresar con un solo segmento. <strong>Variabilidad del mercado:</strong> si los compradores tienen gustos similares, el no diferenciado funciona. <strong>Estrategia de competidores:</strong> si los competidores ya están diferenciando, no diferenciarse puede ser desventajoso.</p>
+</div>
+
+
+<!-- QUIZ U7 -->
+<div class="quiz-section" id="quiz7">
+<h3>Quiz: Unidad 7</h3>
+
+<div class="quiz-q">
+<p>1. El marketing no diferenciado reconoce y aprovecha las diferencias entre segmentos de mercado.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q7_1" value="V"> Verdadero</label>
+  <label><input type="radio" name="q7_1" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb7_1"></div>
+</div>
+
+<div class="quiz-q">
+<p>2. ¿Cuál es el principal riesgo del marketing concentrado?</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q7_2" value="A"> a) Altos costos de producción</label>
+  <label><input type="radio" name="q7_2" value="B"> b) Dependencia de un solo segmento</label>
+  <label><input type="radio" name="q7_2" value="C"> c) Dificultad para alcanzar economías de escala en todos los segmentos</label>
+  <label><input type="radio" name="q7_2" value="D"> d) Falta de conocimiento del segmento</label>
+</div>
+<div class="q-feedback" id="fb7_2"></div>
+</div>
+
+<div class="quiz-q">
+<p>3. Gap, Banana Republic y Old Navy son marcas del mismo grupo empresarial que ilustran la estrategia de marketing diferenciado.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q7_3" value="V"> Verdadero</label>
+  <label><input type="radio" name="q7_3" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb7_3"></div>
+</div>
+
+<div class="quiz-q">
+<p>4. El marketing diferenciado implica menores costos de investigación y producción que el no diferenciado.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q7_4" value="V"> Verdadero</label>
+  <label><input type="radio" name="q7_4" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb7_4"></div>
+</div>
+
+<div class="quiz-q">
+<p>5. Una empresa con recursos limitados debería preferir, en principio, la estrategia:</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q7_5" value="A"> a) No diferenciada</label>
+  <label><input type="radio" name="q7_5" value="B"> b) Diferenciada</label>
+  <label><input type="radio" name="q7_5" value="C"> c) Concentrada</label>
+  <label><input type="radio" name="q7_5" value="D"> d) Global</label>
+</div>
+<div class="q-feedback" id="fb7_5"></div>
+</div>
+
+<div class="quiz-q">
+<p>6. El marketing no diferenciado es más efectivo cuando los consumidores presentan gustos y preferencias muy diversos.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q7_6" value="V"> Verdadero</label>
+  <label><input type="radio" name="q7_6" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb7_6"></div>
+</div>
+
+<button class="quiz-btn" onclick="checkQuiz7()">Ver resultados</button>
+<div class="quiz-result" id="result7"></div>
+</div>
+
+
+<footer>Marketing · Segundo Parcial · UCES · U7 Segmentación y Estrategias de Cobertura</footer>
+
+</div>
+
+<script>
+const answers7 = {
+  q7_1: {correct:'F', fb:'Falso. El marketing NO diferenciado IGNORA las diferencias. Es el diferenciado el que las reconoce y aprovecha.'},
+  q7_2: {correct:'B', fb:'Correcto. El principal riesgo del marketing concentrado es la dependencia de un solo segmento: si ese segmento cambia o se achica, la empresa queda muy expuesta.'},
+  q7_3: {correct:'V', fb:'Verdadero. Gap Inc. usa las tres marcas para atender distintos segmentos de precio y estilo de vida: Gap (masivo), Banana Republic (premium) y Old Navy (precio bajo).'},
+  q7_4: {correct:'F', fb:'Falso. El marketing DIFERENCIADO tiene costos más ALTOS: requiere mayor investigación, producción en series más cortas y campañas de comunicación distintas por segmento.'},
+  q7_5: {correct:'C', fb:'Correcto. La estrategia concentrada es ideal cuando los recursos son limitados: permite profundidad en un segmento en lugar de distribuir esfuerzos insuficientes en muchos.'},
+  q7_6: {correct:'F', fb:'Falso. El marketing no diferenciado es más efectivo cuando los consumidores son HOMOGÉNEOS (gustos similares). La diversidad de gustos hace más apropiado el diferenciado o el concentrado.'}
+};
+function checkQuiz7() {
+  let score = 0;
+  Object.keys(answers7).forEach(key => {
+    const sel = document.querySelector('input[name="'+key+'"]:checked');
+    const num = key.replace('q7_','');
+    const fb = document.getElementById('fb7_'+num);
+    fb.style.display = 'block';
+    if (sel && sel.value === answers7[key].correct) {
+      score++;
+      fb.className = 'q-feedback q-correct';
+      fb.textContent = answers7[key].fb;
+    } else {
+      fb.className = 'q-feedback q-wrong';
+      fb.textContent = (sel ? 'Incorrecto. ' : 'Sin responder. ') + answers7[key].fb;
+    }
+  });
+  const r = document.getElementById('result7');
+  r.style.display = 'block';
+  r.textContent = 'Resultado: ' + score + ' / ' + Object.keys(answers7).length + ' correctas.';
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>

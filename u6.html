@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing - U6 Competitividad | UCES</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:#fafafa;color:#1a1a1a;line-height:1.7;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e5e5e5;padding:12px 0}
+.nav-inner{max-width:780px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-title{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:20px;overflow-x:auto;font-size:13px}
+.nav-links a{color:#666;text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav-links a:hover{color:#1a1a1a}
+.container{max-width:780px;margin:0 auto;padding:90px 32px 80px}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;color:#1a1a1a;line-height:1.2}
+.subtitle{color:#666;font-size:15px;margin-bottom:40px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:56px 0 16px;color:#1a1a1a;line-height:1.3;padding-top:24px;border-top:1px solid #e5e5e5}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px;color:#1a1a1a}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;color:#1a1a1a}
+p{margin:10px 0;color:#333}
+strong{color:#1a1a1a;font-weight:600}
+em{color:#333}
+ul,ol{margin:10px 0;padding-left:22px;color:#333}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:2px solid #1a1a1a;color:#555;font-style:italic}
+blockquote .author{display:block;margin-top:8px;font-size:13px;color:#888;font-style:normal;font-weight:500}
+.box{border:1px solid #e5e5e5;padding:16px 20px;margin:16px 0;background:#fff;border-radius:2px}
+.box h4{margin-top:0}
+.highlight{background:#f5f5f5;padding:16px 20px;margin:16px 0;border-left:2px solid #1a1a1a;border-radius:2px}
+.highlight p:first-child{margin-top:0}
+.highlight p:last-child{margin-bottom:0}
+.highlight .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:6px;display:block}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;border:1px solid #e5e5e5;background:#fff}
+th{background:#f5f5f5;text-align:left;padding:10px 12px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#1a1a1a;border-bottom:1px solid #e5e5e5}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top;color:#333}
+tr:last-child td{border-bottom:none}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid #e5e5e5;color:#888;font-size:13px;text-align:center}
+.quiz-section{margin:32px 0;border:1px solid #e5e5e5;padding:24px;background:#fff;border-radius:2px}
+.quiz-section h3{margin-top:0;margin-bottom:20px}
+.quiz-q{margin-bottom:20px}
+.quiz-q p{font-weight:600;color:#1a1a1a;margin-bottom:10px}
+.quiz-options label{display:block;padding:8px 12px;margin:4px 0;border:1px solid #e5e5e5;cursor:pointer;font-size:14px;color:#333;transition:background .1s}
+.quiz-options label:hover{background:#f5f5f5}
+.quiz-options input{margin-right:8px}
+.quiz-btn{display:inline-block;padding:10px 24px;background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.02em;margin-top:16px}
+.quiz-btn:hover{background:#333}
+.quiz-result{margin-top:16px;padding:12px 16px;display:none;background:#f5f5f5;border-left:2px solid #1a1a1a;font-size:14px}
+.q-feedback{font-size:13px;padding:6px 10px;margin-top:6px;display:none}
+.q-correct{background:#f0f0f0;border-left:2px solid #1a1a1a;color:#1a1a1a}
+.q-wrong{background:#f5f5f5;border-left:2px solid #888;color:#333}
+@media(max-width:640px){
+  body{font-size:15px}.container{padding:80px 20px 60px}.nav-inner{padding:0 20px;gap:12px}
+  .nav-links{gap:14px;font-size:12px}h1{font-size:26px}h2{font-size:20px;margin-top:40px}
+  h3{font-size:16px}table{font-size:13px}th,td{padding:8px 10px}.grid-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-title">Marketing · Parcial 2</div>
+    <div class="nav-links">
+      <a href="index.html">Parcial 1</a>
+      <a href="u5.html">U5</a>
+      <a href="u6.html">U6</a>
+      <a href="u7.html">U7</a>
+      <a href="u8.html">U8</a>
+      <a href="final.html">Final</a>
+      <a href="#ventaja">Ventaja comp.</a>
+      <a href="#rivalidad">Rivalidad</a>
+      <a href="#5fuerzas">5 Fuerzas</a>
+      <a href="#barreras">Barreras</a>
+      <a href="#situaciones">Situaciones</a>
+      <a href="#quiz6">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>Unidad 6: Competitividad de la Empresa</h1>
+<p class="subtitle">UCES · Marketing · Apunte de cátedra (Lambin Cap. 8 + apunte rivalidad)</p>
+
+<div class="highlight" style="margin-top:32px">
+<span class="label">Temario</span>
+<p>Ventaja competitiva interna y externa · Rivalidad entre competidores existentes · Las 5 Fuerzas de Porter · Barreras de entrada · Situaciones competitivas · Estrategia de diferenciación.</p>
+</div>
+
+
+<h2 style="text-transform:uppercase;font-size:14px;letter-spacing:.12em;color:#888;margin-top:56px;border-top:none;padding-top:0;font-weight:600">Unidad 6</h2>
+
+
+<h2 id="ventaja">1. Ventaja Competitiva</h2>
+
+<p>La ventaja competitiva es la capacidad de una empresa de desempeñarse mejor que sus rivales en algún atributo relevante para el mercado. Lambin distingue dos tipos fundamentales.</p>
+
+<div class="grid-2">
+<div class="box">
+<h4>Ventaja competitiva interna</h4>
+<p>Se apoya en la <strong>superioridad de la empresa en costos o productividad</strong>. Permite ofrecer un precio menor o mayor margen por unidad vendida. Estrategia orientada al <strong>dominio en costos</strong>.</p>
+<p><em>Ejemplo: empresa con cadena de suministro más eficiente que sus competidores.</em></p>
+</div>
+<div class="box">
+<h4>Ventaja competitiva externa</h4>
+<p>Se apoya en las <strong>cualidades distintivas del producto</strong> que crean valor para el comprador: mejor desempeño, menor costo de uso, mayor comodidad. Permite justificar un precio mayor. Estrategia orientada a la <strong>diferenciación</strong>.</p>
+<p><em>Ejemplo: marca con diseño o reputación que justifica un precio premium.</em></p>
+</div>
+</div>
+
+<div class="highlight">
+<span class="label">Ley de experiencia (BCG, 1968)</span>
+<p>El costo unitario del valor añadido de un producto homogéneo disminuye en un porcentaje fijo y previsible cada vez que la producción acumulada se duplica. Esta ley es la base de la ventaja competitiva por costos.</p>
+</div>
+
+
+<h2 id="rivalidad">2. Rivalidad entre Competidores Existentes</h2>
+
+<p>La rivalidad directa entre competidores es la fuerza competitiva más visible. La cátedra la ilustra con el caso <strong>Coca-Cola vs Pepsi</strong>, la "guerra de las colas" como ejemplo paradigmático de rivalidad intensa.</p>
+
+<h3>Factores que aumentan la rivalidad</h3>
+<table>
+<thead><tr><th>Factor</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td><strong>Número de competidores</strong></td><td>Cuantos más competidores de tamaño similar, mayor la presión sobre precios y participación de mercado</td></tr>
+<tr><td><strong>Crecimiento lento del mercado</strong></td><td>En mercados estancados, crecer implica quitarle cuota a otro; la competencia se vuelve de suma cero</td></tr>
+<tr><td><strong>Costos fijos elevados</strong></td><td>Las empresas presionan para operar a plena capacidad, generando guerras de precios</td></tr>
+<tr><td><strong>Falta de diferenciación</strong></td><td>Cuando los productos son percibidos como similares, la competencia se da principalmente por precio</td></tr>
+<tr><td><strong>Barreras de salida altas</strong></td><td>Activos especializados, compromisos emocionales o restricciones legales que impiden salir del mercado generan "competidores atrapados"</td></tr>
+</tbody>
+</table>
+
+<div class="highlight">
+<span class="label">Caso Coca-Cola vs Pepsi</span>
+<p>Mercado maduro, productos poco diferenciados desde el punto de vista funcional, dos actores dominantes de igual tamaño: todos los factores de rivalidad se combinan. Resultado: guerra publicitaria permanente ("Pepsi Challenge"), innovación en formatos y líneas de producto, guerras de precios en canales masivos.</p>
+</div>
+
+
+<h2 id="5fuerzas">3. Las 5 Fuerzas de Porter (Rivalidad Ampliada)</h2>
+
+<p>Michael Porter propone que la rentabilidad de un sector depende de la interacción de cinco fuerzas competitivas. No solo compiten las empresas del sector entre sí: hay cuatro fuerzas adicionales que condicionan la dinámica competitiva.</p>
+
+<!-- SVG: 5 Fuerzas de Porter -->
+<div style="margin:24px 0;text-align:center">
+<svg width="520" height="320" viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <!-- Centro: Rivalidad directa -->
+  <rect x="170" y="120" width="180" height="80" fill="#1a1a1a" rx="2"/>
+  <text x="260" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="sans-serif">Rivalidad entre</text>
+  <text x="260" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="sans-serif">competidores</text>
+  <text x="260" y="184" text-anchor="middle" font-size="10" fill="#aaa" font-family="sans-serif">existentes</text>
+  <!-- Arriba: Nuevos entrantes -->
+  <rect x="170" y="10" width="180" height="60" fill="#444" rx="2"/>
+  <text x="260" y="35" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="sans-serif">Competidores</text>
+  <text x="260" y="50" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="sans-serif">potenciales</text>
+  <text x="260" y="63" text-anchor="middle" font-size="10" fill="#aaa" font-family="sans-serif">Amenaza de nuevos entrantes</text>
+  <line x1="260" y1="72" x2="260" y2="118" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr6)"/>
+  <!-- Abajo: Sustitutos -->
+  <rect x="170" y="250" width="180" height="60" fill="#444" rx="2"/>
+  <text x="260" y="275" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="sans-serif">Productos</text>
+  <text x="260" y="290" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="sans-serif">sustitutivos</text>
+  <text x="260" y="303" text-anchor="middle" font-size="10" fill="#aaa" font-family="sans-serif">Amenaza de sustitución</text>
+  <line x1="260" y1="248" x2="260" y2="202" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr6b)"/>
+  <!-- Izquierda: Proveedores -->
+  <rect x="10" y="130" width="140" height="60" fill="#666" rx="2"/>
+  <text x="80" y="155" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="sans-serif">Proveedores</text>
+  <text x="80" y="170" text-anchor="middle" font-size="10" fill="#ccc" font-family="sans-serif">Poder de negociación</text>
+  <line x1="152" y1="160" x2="168" y2="160" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr6c)"/>
+  <!-- Derecha: Clientes -->
+  <rect x="370" y="130" width="140" height="60" fill="#666" rx="2"/>
+  <text x="440" y="155" text-anchor="middle" font-size="11" font-weight="600" fill="#fff" font-family="sans-serif">Clientes</text>
+  <text x="440" y="170" text-anchor="middle" font-size="10" fill="#ccc" font-family="sans-serif">Poder de negociación</text>
+  <line x1="368" y1="160" x2="352" y2="160" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr6d)"/>
+  <defs>
+    <marker id="arr6" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker>
+    <marker id="arr6b" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker>
+    <marker id="arr6c" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker>
+    <marker id="arr6d" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#888"/></marker>
+  </defs>
+</svg>
+</div>
+
+<table>
+<thead><tr><th>Fuerza</th><th>Descripción</th><th>Impacto en rentabilidad</th></tr></thead>
+<tbody>
+<tr><td><strong>Rivalidad directa</strong></td><td>Competencia entre empresas del mismo sector</td><td>Alta rivalidad comprime márgenes</td></tr>
+<tr><td><strong>Amenaza de nuevos entrantes</strong></td><td>Posibilidad de que nuevas empresas ingresen al sector</td><td>Limita el potencial de precios altos</td></tr>
+<tr><td><strong>Productos sustitutivos</strong></td><td>Productos de otros sectores que satisfacen la misma necesidad</td><td>Establece techo de precios</td></tr>
+<tr><td><strong>Poder de clientes</strong></td><td>Capacidad de los compradores para negociar precios y condiciones</td><td>Presiona precios hacia abajo</td></tr>
+<tr><td><strong>Poder de proveedores</strong></td><td>Capacidad de los proveedores para imponer condiciones</td><td>Presiona costos hacia arriba</td></tr>
+</tbody>
+</table>
+
+
+<h2 id="barreras">4. Barreras de Entrada</h2>
+
+<p>Las barreras de entrada protegen a los actores establecidos de nuevos competidores y son la base de la fuerza "amenaza de nuevos entrantes".</p>
+
+<div class="box">
+<h4>Principales barreras de entrada (Lambin)</h4>
+<ul>
+<li><strong>Economías de escala:</strong> un nuevo entrante debe producir a gran escala o asumir costos unitarios más altos</li>
+<li><strong>Patentes y know-how:</strong> conocimiento técnico protegido legalmente o difícil de replicar</li>
+<li><strong>Imagen de marca y ventaja de experiencia:</strong> la lealtad del consumidor es una barrera que tarda años en construirse</li>
+<li><strong>Necesidades de capital:</strong> sectores que requieren grandes inversiones iniciales (aviación, petroquímica)</li>
+<li><strong>Costos de transferencia:</strong> costos que enfrenta el comprador al cambiar de proveedor</li>
+<li><strong>Acceso a canales de distribución:</strong> los distribuidores establecidos pueden negarse a incorporar nuevos productos</li>
+<li><strong>Efecto experiencia:</strong> la curva de aprendizaje da ventaja de costos al actor con mayor producción acumulada</li>
+</ul>
+</div>
+
+<div class="highlight">
+<span class="label">Relación con la estrategia</span>
+<p>Una empresa puede usar las barreras de entrada como <strong>herramienta estratégica</strong>: construir una imagen de marca fuerte, fidelizar distribuidores, o patentar innovaciones son formas de elevar barreras y proteger la posición competitiva.</p>
+</div>
+
+
+<h2 id="situaciones">5. Situaciones Competitivas</h2>
+
+<p>El grado de rivalidad varía según la estructura del mercado. Lambin distingue cuatro situaciones extremas.</p>
+
+<table>
+<thead><tr><th>Situación</th><th>Cantidad de empresas</th><th>Diferenciación</th><th>Control de precios</th></tr></thead>
+<tbody>
+<tr><td><strong>Competencia perfecta</strong></td><td>Muchas</td><td>Nula (commodities)</td><td>Ninguno (precio de mercado)</td></tr>
+<tr><td><strong>Oligopolio indiferenciado</strong></td><td>Pocas</td><td>Baja</td><td>Limitado, interdependencia</td></tr>
+<tr><td><strong>Oligopolio diferenciado</strong></td><td>Pocas</td><td>Alta</td><td>Moderado por diferenciación</td></tr>
+<tr><td><strong>Competencia monopolística</strong></td><td>Muchas</td><td>Alta</td><td>Moderado en su segmento</td></tr>
+<tr><td><strong>Monopolio</strong></td><td>Una</td><td>N/A</td><td>Total (regulado o no)</td></tr>
+</tbody>
+</table>
+
+
+<h2 id="diferenciacion">6. Estrategia de Diferenciación</h2>
+
+<p>La diferenciación busca dotar al producto de características que el comprador perciba como únicas y valiosas, justificando un precio mayor. Para que sea sostenible debe cumplir cinco condiciones.</p>
+
+<div class="box">
+<h4>Condiciones para una diferenciación exitosa (Lambin)</h4>
+<ol>
+<li><strong>Valor para el comprador:</strong> la diferencia debe reducir sus costos o mejorar su desempeño</li>
+<li><strong>Rendimiento reconocible:</strong> el comprador debe poder percibir y valorar la diferencia</li>
+<li><strong>Suficientemente importante:</strong> la diferencia debe ser relevante, no marginal</li>
+<li><strong>Defendible ante competidores:</strong> no debe ser fácilmente imitable a corto plazo</li>
+<li><strong>Suplemento precio mayor al suplemento coste:</strong> el precio adicional que tolera el mercado debe superar el costo adicional de la diferenciación</li>
+</ol>
+</div>
+
+<blockquote>
+"La ventaja competitiva resulta de la capacidad de la empresa de apropiarse de una ventaja defendible en el mercado de referencia."
+<span class="author">Lambin, Cap. 8</span>
+</blockquote>
+
+
+<!-- QUIZ U6 -->
+<div class="quiz-section" id="quiz6">
+<h3>Quiz: Unidad 6</h3>
+
+<div class="quiz-q">
+<p>1. La ventaja competitiva externa se basa principalmente en la superioridad en costos de producción.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_1" value="V"> Verdadero</label>
+  <label><input type="radio" name="q6_1" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb6_1"></div>
+</div>
+
+<div class="quiz-q">
+<p>2. ¿Cuál de los siguientes factores REDUCE la intensidad de la rivalidad entre competidores?</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_2" value="A"> a) Muchos competidores de igual tamaño</label>
+  <label><input type="radio" name="q6_2" value="B"> b) Mercado con crecimiento rápido</label>
+  <label><input type="radio" name="q6_2" value="C"> c) Costos fijos elevados</label>
+  <label><input type="radio" name="q6_2" value="D"> d) Barreras de salida altas</label>
+</div>
+<div class="q-feedback" id="fb6_2"></div>
+</div>
+
+<div class="quiz-q">
+<p>3. Las 5 Fuerzas de Porter solo incluyen la rivalidad directa entre empresas del mismo sector.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_3" value="V"> Verdadero</label>
+  <label><input type="radio" name="q6_3" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb6_3"></div>
+</div>
+
+<div class="quiz-q">
+<p>4. La Ley de Experiencia (BCG, 1968) sostiene que el costo unitario disminuye a medida que la producción acumulada aumenta.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_4" value="V"> Verdadero</label>
+  <label><input type="radio" name="q6_4" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb6_4"></div>
+</div>
+
+<div class="quiz-q">
+<p>5. ¿Qué tipo de mercado se caracteriza por muchas empresas con productos diferenciados y control moderado de precios en su segmento?</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_5" value="A"> a) Competencia perfecta</label>
+  <label><input type="radio" name="q6_5" value="B"> b) Oligopolio indiferenciado</label>
+  <label><input type="radio" name="q6_5" value="C"> c) Competencia monopolística</label>
+  <label><input type="radio" name="q6_5" value="D"> d) Monopolio</label>
+</div>
+<div class="q-feedback" id="fb6_5"></div>
+</div>
+
+<div class="quiz-q">
+<p>6. Los costos de transferencia son una barrera de entrada porque dificultan que el comprador cambie de proveedor.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_6" value="V"> Verdadero</label>
+  <label><input type="radio" name="q6_6" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb6_6"></div>
+</div>
+
+<div class="quiz-q">
+<p>7. Para que una estrategia de diferenciación sea exitosa, el suplemento de precio cobrado debe ser MENOR al suplemento de costo incurrido.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q6_7" value="V"> Verdadero</label>
+  <label><input type="radio" name="q6_7" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb6_7"></div>
+</div>
+
+<button class="quiz-btn" onclick="checkQuiz6()">Ver resultados</button>
+<div class="quiz-result" id="result6"></div>
+</div>
+
+
+<footer>Marketing · Segundo Parcial · UCES · U6 Competitividad</footer>
+
+</div>
+
+<script>
+const answers6 = {
+  q6_1: {correct:'F', fb:'Falso. La ventaja competitiva INTERNA se basa en costos/productividad. La EXTERNA se basa en diferenciación y valor para el comprador.'},
+  q6_2: {correct:'B', fb:'Correcto. Un mercado con crecimiento rápido reduce la rivalidad porque las empresas pueden crecer sin quitarle cuota a la competencia.'},
+  q6_3: {correct:'F', fb:'Falso. Las 5 fuerzas incluyen también: amenaza de nuevos entrantes, productos sustitutivos, poder de clientes y poder de proveedores.'},
+  q6_4: {correct:'V', fb:'Verdadero. La Ley de Experiencia (BCG, 1968) establece que el costo unitario disminuye en un porcentaje fijo cada vez que la producción acumulada se duplica.'},
+  q6_5: {correct:'C', fb:'Correcto. La competencia monopolística combina muchos competidores con alta diferenciación de producto y control moderado de precios en cada segmento.'},
+  q6_6: {correct:'V', fb:'Verdadero. Los costos de transferencia protegen a los actores establecidos porque el comprador debe pagar un "costo" (tiempo, dinero, aprendizaje) para cambiar de proveedor.'},
+  q6_7: {correct:'F', fb:'Falso. Para que la diferenciación sea rentable, el suplemento de PRECIO debe ser MAYOR que el suplemento de costo. Si es al revés, la estrategia no es financieramente viable.'}
+};
+function checkQuiz6() {
+  let score = 0;
+  Object.keys(answers6).forEach(key => {
+    const sel = document.querySelector('input[name="'+key+'"]:checked');
+    const num = key.replace('q6_','');
+    const fb = document.getElementById('fb6_'+num);
+    fb.style.display = 'block';
+    if (sel && sel.value === answers6[key].correct) {
+      score++;
+      fb.className = 'q-feedback q-correct';
+      fb.textContent = answers6[key].fb;
+    } else {
+      fb.className = 'q-feedback q-wrong';
+      fb.textContent = (sel ? 'Incorrecto. ' : 'Sin responder. ') + answers6[key].fb;
+    }
+  });
+  const r = document.getElementById('result6');
+  r.style.display = 'block';
+  r.textContent = 'Resultado: ' + score + ' / ' + Object.keys(answers6).length + ' correctas.';
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>

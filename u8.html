@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing - U8 Marketing Mix, 4P, 4C | UCES</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:#fafafa;color:#1a1a1a;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e5e5e5;padding:12px 0}
+.nav-inner{max-width:780px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-title{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:20px;overflow-x:auto;font-size:13px}
+.nav-links a{color:#666;text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav-links a:hover{color:#1a1a1a}
+.container{max-width:780px;margin:0 auto;padding:90px 32px 80px}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;color:#1a1a1a;line-height:1.2}
+.subtitle{color:#666;font-size:15px;margin-bottom:40px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:56px 0 16px;color:#1a1a1a;line-height:1.3;padding-top:24px;border-top:1px solid #e5e5e5}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px;color:#1a1a1a}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;color:#1a1a1a}
+p{margin:10px 0;color:#333}
+strong{color:#1a1a1a;font-weight:600}
+em{color:#333}
+ul,ol{margin:10px 0;padding-left:22px;color:#333}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:2px solid #1a1a1a;color:#555;font-style:italic}
+blockquote .author{display:block;margin-top:8px;font-size:13px;color:#888;font-style:normal;font-weight:500}
+.box{border:1px solid #e5e5e5;padding:16px 20px;margin:16px 0;background:#fff;border-radius:2px}
+.box h4{margin-top:0}
+.highlight{background:#f5f5f5;padding:16px 20px;margin:16px 0;border-left:2px solid #1a1a1a;border-radius:2px}
+.highlight p:first-child{margin-top:0}.highlight p:last-child{margin-bottom:0}
+.highlight .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:6px;display:block}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;border:1px solid #e5e5e5;background:#fff}
+th{background:#f5f5f5;text-align:left;padding:10px 12px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#1a1a1a;border-bottom:1px solid #e5e5e5}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top;color:#333}
+tr:last-child td{border-bottom:none}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid #e5e5e5;color:#888;font-size:13px;text-align:center}
+.quiz-section{margin:32px 0;border:1px solid #e5e5e5;padding:24px;background:#fff;border-radius:2px}
+.quiz-section h3{margin-top:0;margin-bottom:20px}
+.quiz-q{margin-bottom:20px}
+.quiz-q p{font-weight:600;color:#1a1a1a;margin-bottom:10px}
+.quiz-options label{display:block;padding:8px 12px;margin:4px 0;border:1px solid #e5e5e5;cursor:pointer;font-size:14px;color:#333;transition:background .1s}
+.quiz-options label:hover{background:#f5f5f5}
+.quiz-options input{margin-right:8px}
+.quiz-btn{display:inline-block;padding:10px 24px;background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.02em;margin-top:16px}
+.quiz-btn:hover{background:#333}
+.quiz-result{margin-top:16px;padding:12px 16px;display:none;background:#f5f5f5;border-left:2px solid #1a1a1a;font-size:14px}
+.q-feedback{font-size:13px;padding:6px 10px;margin-top:6px;display:none}
+.q-correct{background:#f0f0f0;border-left:2px solid #1a1a1a;color:#1a1a1a}
+.q-wrong{background:#f5f5f5;border-left:2px solid #888;color:#333}
+.p-badge{display:inline-block;padding:2px 8px;background:#1a1a1a;color:#fff;font-size:11px;font-weight:700;margin-right:4px;vertical-align:middle}
+.c-badge{display:inline-block;padding:2px 8px;background:#666;color:#fff;font-size:11px;font-weight:700;margin-right:4px;vertical-align:middle}
+@media(max-width:640px){
+  body{font-size:15px}.container{padding:80px 20px 60px}.nav-inner{padding:0 20px;gap:12px}
+  .nav-links{gap:14px;font-size:12px}h1{font-size:26px}h2{font-size:20px;margin-top:40px}
+  h3{font-size:16px}table{font-size:13px}th,td{padding:8px 10px}.grid-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-title">Marketing · Parcial 2</div>
+    <div class="nav-links">
+      <a href="index.html">Parcial 1</a>
+      <a href="u5.html">U5</a>
+      <a href="u6.html">U6</a>
+      <a href="u7.html">U7</a>
+      <a href="u8.html">U8</a>
+      <a href="final.html">Final</a>
+      <a href="#producto">Producto</a>
+      <a href="#precio">Precio</a>
+      <a href="#distribucion">Distribución</a>
+      <a href="#promocion">Promoción</a>
+      <a href="#4c">4C</a>
+      <a href="#trad-digital">Trad vs Digital</a>
+      <a href="#quiz8">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>Unidad 8: Marketing Mix, 4P, 4C y Tradicional vs Digital</h1>
+<p class="subtitle">UCES · Marketing · Apunte de cátedra</p>
+
+<div class="highlight" style="margin-top:32px">
+<span class="label">Temario</span>
+<p>Las 4P del Marketing Mix: Producto (niveles, clasificación, marca) · Precio (precios internos, elasticidad) · Distribución (canales, cobertura) · Promoción (mezcla de comunicación) · Las 4C de Lauterborn · Diferencias entre marketing tradicional y digital.</p>
+</div>
+
+
+<h2 style="text-transform:uppercase;font-size:14px;letter-spacing:.12em;color:#888;margin-top:56px;border-top:none;padding-top:0;font-weight:600">Unidad 8</h2>
+
+
+<!-- SVG: 4P overview -->
+<div style="margin:24px 0;text-align:center">
+<svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <rect x="10" y="10" width="180" height="80" fill="#1a1a1a" rx="2"/>
+  <text x="100" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">PRODUCTO</text>
+  <text x="100" y="68" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">Niveles · Marca · Calidad</text>
+  <rect x="210" y="10" width="180" height="80" fill="#444" rx="2"/>
+  <text x="300" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="sans-serif">PRECIO</text>
+  <text x="300" y="68" text-anchor="middle" font-size="11" fill="#aaa" font-family="sans-serif">Costos · Valor · Elasticidad</text>
+  <rect x="10" y="110" width="180" height="80" fill="#666" rx="2"/>
+  <text x="100" y="144" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="sans-serif">DISTRIBUCIÓN</text>
+  <text x="100" y="168" text-anchor="middle" font-size="11" fill="#ccc" font-family="sans-serif">Canales · Cobertura</text>
+  <rect x="210" y="110" width="180" height="80" fill="#888" rx="2"/>
+  <text x="300" y="144" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" font-family="sans-serif">PROMOCIÓN</text>
+  <text x="300" y="168" text-anchor="middle" font-size="11" fill="#ccc" font-family="sans-serif">Comunicación · Mix promo</text>
+</svg>
+</div>
+
+
+<h2 id="producto">1. Producto</h2>
+
+<div class="highlight">
+<span class="label">Definición</span>
+<p>Cualquier cosa que se puede ofrecer a un mercado para su atención, adquisición, uso o consumo y que podría satisfacer un deseo o necesidad. Incluye objetos físicos, servicios, eventos, personas, lugares, organizaciones e ideas.</p>
+</div>
+
+<h3>Los 3 niveles del producto</h3>
+<div class="box">
+<h4>Nivel 1: Valor esencial (beneficio central)</h4>
+<p>Lo que el comprador realmente busca. La pregunta clave: <em>¿qué necesidad satisface?</em> Un taladro vende agujeros, no la máquina. Un hotel vende descanso y bienestar, no una habitación.</p>
+</div>
+<div class="box">
+<h4>Nivel 2: Producto real</h4>
+<p>Las características físicas y funcionales del producto: calidad, características, diseño, nombre de marca, empaque. Lo que el cliente ve y toca.</p>
+</div>
+<div class="box">
+<h4>Nivel 3: Producto aumentado</h4>
+<p>Servicios y beneficios adicionales: instalación, entrega, crédito, garantía, servicio post-venta. Es la diferenciación más allá del producto básico.</p>
+</div>
+
+<h3>Clasificación de productos de consumo</h3>
+<table>
+<thead><tr><th>Tipo</th><th>Definición</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Conveniencia</strong></td><td>Compra frecuente, bajo precio, mínimo esfuerzo de compra</td><td>Gaseosas, cigarrillos, jabón</td></tr>
+<tr><td><strong>Comparación (shopping)</strong></td><td>El comprador evalúa calidad, precio y estilo antes de comprar</td><td>Muebles, autos usados, ropa</td></tr>
+<tr><td><strong>Especialidad</strong></td><td>Características únicas o identificación de marca; el comprador hace esfuerzo especial</td><td>Lamborghini, ropa de alta costura</td></tr>
+<tr><td><strong>No buscados</strong></td><td>El consumidor no conoce el producto o no piensa en comprarlo</td><td>Seguros de vida, servicios funerarios</td></tr>
+</tbody>
+</table>
+
+<h3>Calidad del producto</h3>
+<p>El apunte distingue dos dimensiones de calidad:</p>
+<ul>
+<li><strong>Calidad de desempeño:</strong> nivel en que el producto cumple su función (las características primarias)</li>
+<li><strong>Calidad de cumplimiento:</strong> ausencia de defectos y consistencia en cumplir las especificaciones prometidas</li>
+</ul>
+<p>La <strong>Gestión de la Calidad Total (TQM)</strong> es el enfoque de toda la organización orientado a la mejora continua de todos los procesos, productos y servicios.</p>
+
+<h3>Marca (Branding)</h3>
+<p>La marca es un nombre, término, símbolo, diseño o combinación que identifica al vendedor y lo diferencia de la competencia. Genera valor cuando construye lealtad, percepción de calidad y asociaciones positivas.</p>
+<div class="highlight">
+<span class="label">Caso del apunte: Coca-Cola vs Pepsi</span>
+<p>En ciegas (sin ver la marca), muchos consumidores prefieren Pepsi. Con la marca visible, la mayoría prefiere Coca-Cola. Los estudios de neuroimagen muestran que la marca activa el córtex prefrontal (emociones, memoria) mientras que en el test ciego solo se activa el área gustativa. La marca modifica la percepción del sabor. Esto muestra el poder del branding más allá del producto físico.</p>
+</div>
+
+
+<h2 id="precio">2. Precio</h2>
+
+<p>El precio es la cantidad de dinero que se cobra por un producto o servicio. Es la única variable del marketing mix que genera ingresos; las demás generan costos. Por eso su fijación requiere coherencia interna y externa.</p>
+
+<div class="grid-2">
+<div class="box">
+<h4>Coherencia interna</h4>
+<p>El precio debe cubrir los costos de producción y distribución y generar la rentabilidad deseada. Base: los costos de la empresa.</p>
+</div>
+<div class="box">
+<h4>Coherencia externa</h4>
+<p>El precio debe ser compatible con las condiciones del mercado: la demanda, los precios de la competencia y la percepción de valor del consumidor.</p>
+</div>
+</div>
+
+<h3>Precios internos de referencia (apunte)</h3>
+<table>
+<thead><tr><th>Precio</th><th>Formula</th><th>Descripcion</th></tr></thead>
+<tbody>
+<tr><td><strong>Precio umbral</strong></td><td>= Costo directo</td><td>El mínimo por debajo del cual la empresa vende a pérdida</td></tr>
+<tr><td><strong>Precio técnico</strong></td><td>= Costo directo + Cargas de estructura</td><td>El mínimo para cubrir todos los costos fijos y variables</td></tr>
+<tr><td><strong>Precio objetivo</strong></td><td>= Precio técnico / (1 - margen deseado)</td><td>El precio que genera el margen de ganancia deseado sobre el precio de venta</td></tr>
+</tbody>
+</table>
+
+<h3>Elasticidad-precio de la demanda</h3>
+<p>Mide la sensibilidad de la demanda ante un cambio en el precio.</p>
+<div class="box">
+<p style="text-align:center;font-size:16px;letter-spacing:.03em"><strong>E = % de variación en la cantidad demandada / % de variación en el precio</strong></p>
+<ul>
+<li><strong>|E| &gt; 1 (demanda elástica):</strong> una suba de precio genera una caída proporcionalmente mayor en la cantidad. El ingreso total disminuye al subir el precio.</li>
+<li><strong>|E| &lt; 1 (demanda inelástica):</strong> la demanda es poco sensible al precio. Común en bienes de primera necesidad o con pocas alternativas.</li>
+<li><strong>|E| = 1 (elasticidad unitaria):</strong> las variaciones se compensan.</li>
+</ul>
+</div>
+
+<h3>Objetivos de fijación de precios</h3>
+<ul>
+<li><strong>Orientado al beneficio:</strong> maximizar ganancias o alcanzar una tasa de retorno objetivo</li>
+<li><strong>Orientado al volumen:</strong> maximizar ventas o participación de mercado (a veces a expensas del margen)</li>
+<li><strong>Orientado a la competencia:</strong> alinearse, superar o subcotizar a la competencia</li>
+</ul>
+
+
+<h2 id="distribucion">3. Distribución (Plaza)</h2>
+
+<p>La distribución implica las actividades que hacen que el producto esté disponible para los consumidores objetivos. Incluye la elección de canales y la cobertura geográfica.</p>
+
+<h3>Estructura vertical del canal</h3>
+<table>
+<thead><tr><th>Canal</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Directo</strong></td><td>Fabricante vende directamente al consumidor final (sin intermediarios)</td><td>Tienda propia, e-commerce propio, venta puerta a puerta</td></tr>
+<tr><td><strong>Indirecto corto</strong></td><td>Un intermediario: fabricante - minorista - consumidor</td><td>Marca de ropa con boutiques</td></tr>
+<tr><td><strong>Indirecto largo</strong></td><td>Dos o más intermediarios: fabricante - mayorista - minorista - consumidor</td><td>Alimentación masiva, bebidas</td></tr>
+</tbody>
+</table>
+
+<h3>Estructura horizontal: cobertura del mercado</h3>
+<table>
+<thead><tr><th>Tipo de cobertura</th><th>Descripción</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Distribución intensiva</strong></td><td>Presencia en todos los puntos de venta posibles</td><td>Coca-Cola, cigarrillos, gaseosas</td></tr>
+<tr><td><strong>Distribución selectiva</strong></td><td>Un número limitado de puntos de venta seleccionados</td><td>Electrónica, ropa de marca media-alta</td></tr>
+<tr><td><strong>Distribución exclusiva</strong></td><td>Un único distribuidor por zona geográfica</td><td>Autos de lujo, franquicias premium</td></tr>
+</tbody>
+</table>
+
+
+<h2 id="promocion">4. Promoción (Comunicación)</h2>
+
+<p>La promoción no se limita a la publicidad. Abarca todas las actividades de comunicación que la empresa realiza para informar, persuadir y recordar a los consumidores sobre sus productos y la empresa.</p>
+
+<h3>Objetivos de la comunicación</h3>
+<ul>
+<li><strong>Informar:</strong> dar a conocer el producto, sus características y dónde adquirirlo (etapa de introducción)</li>
+<li><strong>Persuadir:</strong> convencer al consumidor para que compre y prefiera la marca (etapa de crecimiento)</li>
+<li><strong>Recordar:</strong> mantener el producto en la mente del consumidor (etapa de madurez)</li>
+</ul>
+
+<h3>Mezcla de comunicación (5 elementos)</h3>
+<table>
+<thead><tr><th>Herramienta</th><th>Descripción</th></tr></thead>
+<tbody>
+<tr><td><strong>Publicidad</strong></td><td>Comunicación pagada, no personal, a través de medios masivos (TV, radio, prensa, digital)</td></tr>
+<tr><td><strong>Promoción de ventas</strong></td><td>Incentivos a corto plazo para estimular la compra inmediata (descuentos, cupones, concursos)</td></tr>
+<tr><td><strong>Relaciones públicas (RRPP)</strong></td><td>Actividades para mantener o mejorar la imagen de la empresa (comunicados, eventos, auspicios)</td></tr>
+<tr><td><strong>Venta personal</strong></td><td>Interacción directa del vendedor con el comprador; la más efectiva pero también la más costosa</td></tr>
+<tr><td><strong>Marketing directo</strong></td><td>Comunicación directa y personalizada: e-mail, mailing, telemarketing, catálogos</td></tr>
+</tbody>
+</table>
+
+<h3>El proceso de comunicación</h3>
+<div class="box">
+<p>Los elementos del proceso son: <strong>emisor</strong> (empresa), <strong>codificación</strong> (transformar la idea en mensaje), <strong>mensaje</strong>, <strong>canal/medio</strong>, <strong>decodificación</strong> (interpretación del receptor), <strong>receptor</strong> (consumidor), <strong>retroalimentación</strong> (respuesta observable), <strong>ruido</strong> (interferencias en cualquier etapa) y <strong>referente</strong> (contexto compartido entre emisor y receptor).</p>
+<p>Para que la comunicación sea efectiva, el <strong>marco de referencia</strong> del emisor y el receptor deben superponerse.</p>
+</div>
+
+
+<h2 id="4c">5. Las 4C de Lauterborn</h2>
+
+<div class="highlight">
+<span class="label">Origen</span>
+<p>Robert Lauterborn (1990), Universidad de Carolina del Norte. Propuso reemplazar las 4P (perspectiva del vendedor) por las 4C (perspectiva del consumidor). No son un reemplazo total sino una reorientación del foco.</p>
+</div>
+
+<!-- SVG: 4P -> 4C -->
+<div style="margin:24px 0;text-align:center">
+<svg width="480" height="180" viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <defs>
+    <marker id="arr8" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+    </marker>
+  </defs>
+  <!-- Fila 1 -->
+  <rect x="10" y="10" width="130" height="36" fill="#1a1a1a" rx="2"/>
+  <text x="75" y="33" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Producto</text>
+  <line x1="143" y1="28" x2="163" y2="28" stroke="#888" stroke-width="1.5" marker-end="url(#arr8)"/>
+  <rect x="167" y="10" width="130" height="36" fill="#555" rx="2"/>
+  <text x="232" y="33" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Consumidor</text>
+  <!-- Fila 2 -->
+  <rect x="10" y="54" width="130" height="36" fill="#1a1a1a" rx="2"/>
+  <text x="75" y="77" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Precio</text>
+  <line x1="143" y1="72" x2="163" y2="72" stroke="#888" stroke-width="1.5" marker-end="url(#arr8)"/>
+  <rect x="167" y="54" width="130" height="36" fill="#555" rx="2"/>
+  <text x="232" y="77" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Costo total</text>
+  <!-- Fila 3 -->
+  <rect x="10" y="98" width="130" height="36" fill="#1a1a1a" rx="2"/>
+  <text x="75" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Plaza</text>
+  <line x1="143" y1="116" x2="163" y2="116" stroke="#888" stroke-width="1.5" marker-end="url(#arr8)"/>
+  <rect x="167" y="98" width="130" height="36" fill="#555" rx="2"/>
+  <text x="232" y="121" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Conveniencia</text>
+  <!-- Fila 4 -->
+  <rect x="10" y="142" width="130" height="36" fill="#1a1a1a" rx="2"/>
+  <text x="75" y="165" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Promoción</text>
+  <line x1="143" y1="160" x2="163" y2="160" stroke="#888" stroke-width="1.5" marker-end="url(#arr8)"/>
+  <rect x="167" y="142" width="130" height="36" fill="#555" rx="2"/>
+  <text x="232" y="165" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="sans-serif">Comunicación</text>
+  <!-- Labels columnas -->
+  <text x="75" y="6" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">4P (vendedor)</text>
+  <text x="232" y="6" text-anchor="middle" font-size="10" fill="#888" font-family="sans-serif">4C (consumidor)</text>
+</svg>
+</div>
+
+<table>
+<thead>
+<tr>
+  <th>4P (perspectiva vendedor)</th>
+  <th>4C (perspectiva consumidor)</th>
+  <th>Cambio de foco</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Producto</strong></td>
+  <td><strong>Consumidor / Cliente</strong></td>
+  <td>No fabricar lo que producimos, sino lo que el cliente necesita. Escuchar antes de producir.</td>
+</tr>
+<tr>
+  <td><strong>Precio</strong></td>
+  <td><strong>Costo total de adquisición y uso</strong></td>
+  <td>El precio de lista es solo parte del costo: hay que considerar tiempo, traslado, esfuerzo, costo de cambio.</td>
+</tr>
+<tr>
+  <td><strong>Plaza (distribución)</strong></td>
+  <td><strong>Conveniencia</strong></td>
+  <td>No dónde queremos vender, sino cómo llegar mejor al cliente: internet, teléfono, delivery, horarios extendidos.</td>
+</tr>
+<tr>
+  <td><strong>Promoción</strong></td>
+  <td><strong>Comunicación</strong></td>
+  <td>No monólogo publicitario, sino diálogo interactivo. El consumidor quiere ser escuchado, no bombardeado.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="box">
+<h4>Las 4C en detalle: Consumidor</h4>
+<p>Los clientes son más informados y selectivos. La empresa no debe fabricar un producto y luego buscar a quién vendérselo, sino primero entender qué necesita el consumidor y luego producir lo que puede vender.</p>
+</div>
+<div class="box">
+<h4>Las 4C en detalle: Costo</h4>
+<p>El precio no es el único costo para el consumidor. Hay que considerar el costo total de adquisición y uso. Ejemplo: una aerolínea de bajo costo puede tener menor precio de ticket pero mayor costo total si los aeropuertos son lejanos. Un software barato puede tener alto costo de consultoría para implementarlo.</p>
+</div>
+<div class="box">
+<h4>Las 4C en detalle: Conveniencia</h4>
+<p>Internet, teléfono, múltiples medios de pago, delivery, horarios extendidos y ubicaciones convenientes son formas de mejorar la conveniencia. El canal ideal es el que reduce la fricción para el consumidor, no el más económico para la empresa.</p>
+</div>
+<div class="box">
+<h4>Las 4C en detalle: Comunicación</h4>
+<p>El marketing digital permite aprovechar campañas interactivas donde el consumidor participa activamente. Se debe aprovechar internet, celulares y todos los mecanismos disponibles para establecer un diálogo, no un monólogo.</p>
+</div>
+
+
+<h2 id="trad-digital">6. Marketing Tradicional vs Marketing Digital</h2>
+
+<p>El apunte de la cátedra identifica 8 diferencias fundamentales entre ambos enfoques.</p>
+
+<table>
+<thead>
+<tr>
+  <th>Dimension</th>
+  <th>Marketing Tradicional</th>
+  <th>Marketing Digital</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>Canales de comunicación</strong></td>
+  <td>TV, radio, prensa gráfica, vía pública, correo postal</td>
+  <td>Redes sociales, e-mail, SEO, SEM, contenidos, apps</td>
+</tr>
+<tr>
+  <td><strong>Interacción con el usuario</strong></td>
+  <td>Pasivo: el consumidor recibe el mensaje sin poder responder</td>
+  <td>Activo: el consumidor interactúa, responde, comparte y co-crea</td>
+</tr>
+<tr>
+  <td><strong>Segmentación de audiencia</strong></td>
+  <td>Masiva y poco precisa (geográfica, demográfica gruesa)</td>
+  <td>Hipersegmentada: datos de comportamiento, intereses, historial</td>
+</tr>
+<tr>
+  <td><strong>Medición de resultados</strong></td>
+  <td>Difícil y demorada: estudios de mercado, encuestas post-campaña</td>
+  <td>En tiempo real: métricas de impresiones, clics, conversiones, ROI</td>
+</tr>
+<tr>
+  <td><strong>Flexibilidad en estrategias</strong></td>
+  <td>Baja: cambiar una campaña implica altos costos y tiempo</td>
+  <td>Alta: los anuncios se pueden modificar en tiempo real</td>
+</tr>
+<tr>
+  <td><strong>Costo y alcance</strong></td>
+  <td>Alto costo para alcance masivo; bajo costo por impacto en nichos es difícil</td>
+  <td>Escala: puede ser bajo costo con alto alcance segmentado</td>
+</tr>
+<tr>
+  <td><strong>Fidelización del cliente</strong></td>
+  <td>Programas de fidelidad presenciales, tarjetas, puntos físicos</td>
+  <td>CRM digital, email marketing, notificaciones, comunidades online</td>
+</tr>
+<tr>
+  <td><strong>Naturaleza de la interacción</strong></td>
+  <td>Invasiva y unidireccional: el mensaje llega sin solicitud del consumidor</td>
+  <td>Voluntaria y bidireccional: el consumidor elige cuándo y cómo interactuar</td>
+</tr>
+</tbody>
+</table>
+
+<div class="highlight">
+<span class="label">Nota del apunte</span>
+<p>La diferencia no es que uno sea mejor que el otro. Son complementarios. Las marcas más efectivas integran ambos enfoques en una estrategia omnicanal donde el consumidor tiene una experiencia coherente sin importar el canal.</p>
+</div>
+
+
+<!-- QUIZ U8 -->
+<div class="quiz-section" id="quiz8">
+<h3>Quiz: Unidad 8</h3>
+
+<div class="quiz-q">
+<p>1. El beneficio central (nivel 1 del producto) es lo que el comprador realmente busca satisfacer con la compra.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_1" value="V"> Verdadero</label>
+  <label><input type="radio" name="q8_1" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb8_1"></div>
+</div>
+
+<div class="quiz-q">
+<p>2. Las 4C de Lauterborn fueron propuestas en:</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_2" value="A"> a) 1960, por Philip Kotler</label>
+  <label><input type="radio" name="q8_2" value="B"> b) 1990, por Robert Lauterborn</label>
+  <label><input type="radio" name="q8_2" value="C"> c) 1975, por Michael Porter</label>
+  <label><input type="radio" name="q8_2" value="D"> d) 2000, por la American Marketing Association</label>
+</div>
+<div class="q-feedback" id="fb8_2"></div>
+</div>
+
+<div class="quiz-q">
+<p>3. ¿Cuál es la C que corresponde a la P "Precio" en las 4C?</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_3" value="A"> a) Comunicación</label>
+  <label><input type="radio" name="q8_3" value="B"> b) Conveniencia</label>
+  <label><input type="radio" name="q8_3" value="C"> c) Costo total de adquisición y uso</label>
+  <label><input type="radio" name="q8_3" value="D"> d) Consumidor</label>
+</div>
+<div class="q-feedback" id="fb8_3"></div>
+</div>
+
+<div class="quiz-q">
+<p>4. El "precio técnico" es igual al costo directo del producto.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_4" value="V"> Verdadero</label>
+  <label><input type="radio" name="q8_4" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb8_4"></div>
+</div>
+
+<div class="quiz-q">
+<p>5. En la distribución exclusiva, el fabricante elige un único distribuidor por zona geográfica.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_5" value="V"> Verdadero</label>
+  <label><input type="radio" name="q8_5" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb8_5"></div>
+</div>
+
+<div class="quiz-q">
+<p>6. La venta personal es la herramienta de comunicación MÁS costosa pero también la MÁS efectiva para persuadir.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_6" value="V"> Verdadero</label>
+  <label><input type="radio" name="q8_6" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb8_6"></div>
+</div>
+
+<div class="quiz-q">
+<p>7. ¿Cuál es una ventaja del marketing digital sobre el tradicional en términos de medición?</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_7" value="A"> a) Permite medir solo al final de la campaña</label>
+  <label><input type="radio" name="q8_7" value="B"> b) No permite medir resultados cuantitativos</label>
+  <label><input type="radio" name="q8_7" value="C"> c) Permite medición de resultados en tiempo real</label>
+  <label><input type="radio" name="q8_7" value="D"> d) Solo mide el alcance geográfico</label>
+</div>
+<div class="q-feedback" id="fb8_7"></div>
+</div>
+
+<div class="quiz-q">
+<p>8. La interacción en el marketing digital es voluntaria y bidireccional, a diferencia del tradicional que es invasiva y unidireccional.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q8_8" value="V"> Verdadero</label>
+  <label><input type="radio" name="q8_8" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb8_8"></div>
+</div>
+
+<button class="quiz-btn" onclick="checkQuiz8()">Ver resultados</button>
+<div class="quiz-result" id="result8"></div>
+</div>
+
+
+<footer>Marketing · Segundo Parcial · UCES · U8 Marketing Mix, 4P, 4C, Tradicional vs Digital</footer>
+
+</div>
+
+<script>
+const answers8 = {
+  q8_1: {correct:'V', fb:'Verdadero. El nivel 1 (valor esencial o beneficio central) es lo que el consumidor realmente busca satisfacer. Un taladro vende agujeros, no la máquina.'},
+  q8_2: {correct:'B', fb:'Correcto. Robert Lauterborn propuso las 4C en 1990 desde la Universidad de Carolina del Norte, reorientando las 4P hacia la perspectiva del consumidor.'},
+  q8_3: {correct:'C', fb:'Correcto. "Precio" (perspectiva vendedor) se reencuadra como "Costo total de adquisición y uso" (perspectiva consumidor), incluyendo tiempo, traslado y costo de uso.'},
+  q8_4: {correct:'F', fb:'Falso. El precio UMBRAL es igual al costo directo. El precio TÉCNICO = costo directo + cargas de estructura. Son conceptos diferentes.'},
+  q8_5: {correct:'V', fb:'Verdadero. La distribución exclusiva asigna un único distribuidor por zona. Es la cobertura más restrictiva, usada para productos de lujo o franquicias premium.'},
+  q8_6: {correct:'V', fb:'Verdadero. La venta personal es la herramienta más costosa (requiere un vendedor por cliente) pero también la más efectiva para convencer, especialmente en productos complejos o de alto valor.'},
+  q8_7: {correct:'C', fb:'Correcto. El marketing digital permite medir impresiones, clics, conversiones y ROI en tiempo real, lo que permite ajustar la campaña sobre la marcha.'},
+  q8_8: {correct:'V', fb:'Verdadero. El apunte distingue que el marketing tradicional es invasivo y unidireccional (el mensaje llega sin solicitud), mientras que el digital es voluntario y bidireccional (el consumidor elige cuándo interactuar y puede responder).'}
+};
+function checkQuiz8() {
+  let score = 0;
+  Object.keys(answers8).forEach(key => {
+    const sel = document.querySelector('input[name="'+key+'"]:checked');
+    const num = key.replace('q8_','');
+    const fb = document.getElementById('fb8_'+num);
+    fb.style.display = 'block';
+    if (sel && sel.value === answers8[key].correct) {
+      score++;
+      fb.className = 'q-feedback q-correct';
+      fb.textContent = answers8[key].fb;
+    } else {
+      fb.className = 'q-feedback q-wrong';
+      fb.textContent = (sel ? 'Incorrecto. ' : 'Sin responder. ') + answers8[key].fb;
+    }
+  });
+  const r = document.getElementById('result8');
+  r.style.display = 'block';
+  r.textContent = 'Resultado: ' + score + ' / ' + Object.keys(answers8).length + ' correctas.';
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>

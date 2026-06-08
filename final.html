@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing - Final Integrador | UCES</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:#fafafa;color:#1a1a1a;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e5e5e5;padding:12px 0}
+.nav-inner{max-width:780px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-title{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:20px;overflow-x:auto;font-size:13px}
+.nav-links a{color:#666;text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav-links a:hover{color:#1a1a1a}
+.container{max-width:780px;margin:0 auto;padding:90px 32px 80px}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;color:#1a1a1a;line-height:1.2}
+.subtitle{color:#666;font-size:15px;margin-bottom:40px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:56px 0 16px;color:#1a1a1a;line-height:1.3;padding-top:24px;border-top:1px solid #e5e5e5}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px;color:#1a1a1a}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;color:#1a1a1a}
+p{margin:10px 0;color:#333}
+strong{color:#1a1a1a;font-weight:600}
+em{color:#333}
+ul,ol{margin:10px 0;padding-left:22px;color:#333}
+li{margin:4px 0}
+.highlight{background:#f5f5f5;padding:16px 20px;margin:16px 0;border-left:2px solid #1a1a1a;border-radius:2px}
+.highlight p:first-child{margin-top:0}.highlight p:last-child{margin-bottom:0}
+.highlight .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:6px;display:block}
+.box{border:1px solid #e5e5e5;padding:16px 20px;margin:16px 0;background:#fff;border-radius:2px}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid #e5e5e5;color:#888;font-size:13px;text-align:center}
+/* Quiz estilos */
+.exam-section{margin:0;padding:0}
+.exam-q{margin-bottom:28px;padding:20px;border:1px solid #e5e5e5;background:#fff}
+.exam-q .qnum{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#888;display:block;margin-bottom:6px}
+.exam-q .qtopic{font-size:11px;color:#aaa;margin-bottom:8px;display:block}
+.exam-q p{font-weight:600;color:#1a1a1a;margin:0 0 12px}
+.exam-options label{display:block;padding:8px 12px;margin:4px 0;border:1px solid #e5e5e5;cursor:pointer;font-size:14px;color:#333;transition:background .1s;line-height:1.5}
+.exam-options label:hover{background:#f5f5f5}
+.exam-options input{margin-right:8px}
+.q-feedback{font-size:13px;padding:8px 12px;margin-top:8px;display:none;line-height:1.5}
+.q-correct{background:#f0f0f0;border-left:2px solid #1a1a1a;color:#1a1a1a}
+.q-wrong{background:#f5f5f5;border-left:2px solid #888;color:#333}
+.exam-btn{display:inline-block;padding:12px 32px;background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:15px;font-weight:600;letter-spacing:.02em;margin:24px 0}
+.exam-btn:hover{background:#333}
+.exam-result{margin:16px 0;padding:20px 24px;background:#f5f5f5;border-left:2px solid #1a1a1a;display:none}
+.exam-result .score{font-size:28px;font-weight:700;color:#1a1a1a;display:block;margin-bottom:6px}
+.exam-result .score-label{font-size:14px;color:#666}
+.progress-bar{width:100%;height:6px;background:#e5e5e5;margin:16px 0}
+.progress-fill{height:100%;background:#1a1a1a;transition:width .4s}
+@media(max-width:640px){
+  body{font-size:15px}.container{padding:80px 20px 60px}.nav-inner{padding:0 20px;gap:12px}
+  .nav-links{gap:14px;font-size:12px}h1{font-size:26px}h2{font-size:20px;margin-top:40px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-title">Marketing · Final</div>
+    <div class="nav-links">
+      <a href="index.html">Parcial 1</a>
+      <a href="u5.html">U5</a>
+      <a href="u6.html">U6</a>
+      <a href="u7.html">U7</a>
+      <a href="u8.html">U8</a>
+      <a href="final.html">Final</a>
+      <a href="#mapa">Mapa</a>
+      <a href="#examen">Examen</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>Final Integrador: U1 a U8</h1>
+<p class="subtitle">UCES · Marketing · Repaso completo para el final</p>
+
+<div class="highlight" style="margin-top:32px">
+<span class="label">Instrucciones</span>
+<p>Este examen integra contenidos de todas las unidades. Respondé cada pregunta y al final hacé clic en "Ver resultados" para ver tu puntaje con la explicación de cada respuesta. Ideal para simular el examen final.</p>
+</div>
+
+
+<h2 id="mapa">Mapa conceptual integrador</h2>
+
+<p>El marketing parte de un <strong>concepto fundacional</strong> (U1-U2): satisfacer necesidades de manera rentable. Para lograrlo, la empresa aplica el <strong>proceso estratégico</strong> (análisis FODA, Ansoff, Porter). Luego estudia al <strong>consumidor</strong> (U5) y al <strong>entorno competitivo</strong> (U6). Define <strong>a quiénes va a atender</strong> (U7: estrategia de cobertura) y finalmente diseña la <strong>oferta concreta</strong> (U8: marketing mix 4P y 4C).</p>
+
+<div class="box">
+<h4>El hilo conductor</h4>
+<ol>
+<li><strong>U1:</strong> ¿Qué es el marketing? Necesidades, deseos, demanda, entorno, 4P.</li>
+<li><strong>U2:</strong> ¿Cómo planificamos estratégicamente? FODA, Ansoff, Porter, UEN.</li>
+<li><strong>U5:</strong> ¿Cómo decide el consumidor? Maslow, modelo E-R, factores, proceso.</li>
+<li><strong>U6:</strong> ¿Cómo competimos? Ventaja competitiva, 5 Fuerzas, diferenciación.</li>
+<li><strong>U7:</strong> ¿A quiénes nos dirigimos? No diferenciado, diferenciado, concentrado.</li>
+<li><strong>U8:</strong> ¿Cómo llegamos al mercado? Producto, precio, distribución, promoción, 4C.</li>
+</ol>
+</div>
+
+<div class="highlight">
+<span class="label">Relaciones clave para el final</span>
+<p><strong>Maslow + Modelo E-R:</strong> las necesidades (Maslow) son el punto de partida de los estímulos de marketing. <strong>Diferenciación (U6) + Estrategia de cobertura (U7):</strong> la ventaja competitiva externa se ejerce en los segmentos seleccionados. <strong>4P + 4C (U8):</strong> el mix operativo es la expresión táctica de la estrategia de cobertura. <strong>Porter U2 vs Porter U6:</strong> en U2 Porter refiere a estrategias genéricas (costo, diferenciación, enfoque); en U6 refiere al modelo de las 5 Fuerzas competitivas.</p>
+</div>
+
+
+<h2 id="examen">Examen Final: 18 preguntas integradoras</h2>
+
+<div class="exam-section">
+
+<!-- Q1 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 1</span>
+<span class="qtopic">Unidad 1</span>
+<p>Según Kotler y Armstrong, el marketing es el proceso mediante el cual las compañías crean valor para sus clientes con el fin exclusivo de maximizar las ganancias de la empresa.</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf1" value="V"> Verdadero</label>
+  <label><input type="radio" name="qf1" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fbf1"></div>
+</div>
+
+<!-- Q2 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 2</span>
+<span class="qtopic">Unidad 1</span>
+<p>La "miopía del marketing" se refiere a:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf2" value="A"> a) Fijarse demasiado en el mercado masivo y olvidar los nichos</label>
+  <label><input type="radio" name="qf2" value="B"> b) Enfocarse en el producto en lugar de en la necesidad que satisface</label>
+  <label><input type="radio" name="qf2" value="C"> c) No analizar el entorno competitivo</label>
+  <label><input type="radio" name="qf2" value="D"> d) Ignorar los costos de producción al fijar precios</label>
+</div>
+<div class="q-feedback" id="fbf2"></div>
+</div>
+
+<!-- Q3 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 3</span>
+<span class="qtopic">Unidad 2</span>
+<p>La Matriz de Ansoff relaciona productos (nuevos/actuales) con mercados (nuevos/actuales). La estrategia de "desarrollo de productos" implica:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf3" value="A"> a) Vender los productos actuales en nuevos mercados</label>
+  <label><input type="radio" name="qf3" value="B"> b) Crear nuevos productos para mercados actuales</label>
+  <label><input type="radio" name="qf3" value="C"> c) Vender los productos actuales con más intensidad en los mercados actuales</label>
+  <label><input type="radio" name="qf3" value="D"> d) Crear nuevos productos para nuevos mercados</label>
+</div>
+<div class="q-feedback" id="fbf3"></div>
+</div>
+
+<!-- Q4 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 4</span>
+<span class="qtopic">Unidad 2</span>
+<p>La estrategia genérica de "diferenciación" de Porter busca posicionarse como el productor de menor costo del sector.</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf4" value="V"> Verdadero</label>
+  <label><input type="radio" name="qf4" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fbf4"></div>
+</div>
+
+<!-- Q5 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 5</span>
+<span class="qtopic">Unidad 5</span>
+<p>En la pirámide de Maslow, las necesidades de seguridad corresponden al nivel:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf5" value="A"> a) Nivel 1</label>
+  <label><input type="radio" name="qf5" value="B"> b) Nivel 2</label>
+  <label><input type="radio" name="qf5" value="C"> c) Nivel 3</label>
+  <label><input type="radio" name="qf5" value="D"> d) Nivel 4</label>
+</div>
+<div class="q-feedback" id="fbf5"></div>
+</div>
+
+<!-- Q6 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 6</span>
+<span class="qtopic">Unidad 5</span>
+<p>En el comportamiento de compra por "reducción de disonancia", el consumidor primero actúa (compra) y luego busca confirmar que tomó la decisión correcta.</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf6" value="V"> Verdadero</label>
+  <label><input type="radio" name="qf6" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fbf6"></div>
+</div>
+
+<!-- Q7 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 7</span>
+<span class="qtopic">Unidad 5</span>
+<p>¿Cuál de los siguientes es un factor PSICOLÓGICO que influye en el comportamiento del consumidor?</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf7" value="A"> a) Clase social</label>
+  <label><input type="radio" name="qf7" value="B"> b) Grupos de referencia</label>
+  <label><input type="radio" name="qf7" value="C"> c) Motivación</label>
+  <label><input type="radio" name="qf7" value="D"> d) Estilo de vida</label>
+</div>
+<div class="q-feedback" id="fbf7"></div>
+</div>
+
+<!-- Q8 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 8</span>
+<span class="qtopic">Unidad 6</span>
+<p>La ventaja competitiva INTERNA se apoya en la diferenciación de producto y en el valor creado para el comprador.</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf8" value="V"> Verdadero</label>
+  <label><input type="radio" name="qf8" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fbf8"></div>
+</div>
+
+<!-- Q9 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 9</span>
+<span class="qtopic">Unidad 6</span>
+<p>¿Cuál de las siguientes opciones NO es una de las 5 Fuerzas de Porter?</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf9" value="A"> a) Amenaza de productos sustitutivos</label>
+  <label><input type="radio" name="qf9" value="B"> b) Poder de negociación de los clientes</label>
+  <label><input type="radio" name="qf9" value="C"> c) Tasa de crecimiento del PBI</label>
+  <label><input type="radio" name="qf9" value="D"> d) Amenaza de nuevos entrantes</label>
+</div>
+<div class="q-feedback" id="fbf9"></div>
+</div>
+
+<!-- Q10 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 10</span>
+<span class="qtopic">Unidad 6</span>
+<p>Según Lambin, ¿cuál es una condición para que una estrategia de diferenciación sea exitosa?</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf10" value="A"> a) Que el suplemento de precio sea menor al suplemento de costo</label>
+  <label><input type="radio" name="qf10" value="B"> b) Que el suplemento de precio sea mayor al suplemento de costo</label>
+  <label><input type="radio" name="qf10" value="C"> c) Que la diferenciación sea fácilmente imitable</label>
+  <label><input type="radio" name="qf10" value="D"> d) Que aplique solo a mercados en crecimiento</label>
+</div>
+<div class="q-feedback" id="fbf10"></div>
+</div>
+
+<!-- Q11 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 11</span>
+<span class="qtopic">Unidad 7</span>
+<p>El marketing diferenciado implica diseñar una sola oferta estándar para cubrir todo el mercado.</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf11" value="V"> Verdadero</label>
+  <label><input type="radio" name="qf11" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fbf11"></div>
+</div>
+
+<!-- Q12 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 12</span>
+<span class="qtopic">Unidad 7</span>
+<p>¿Cuál estrategia de cobertura es más adecuada para una empresa con recursos limitados que quiere especialización?</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf12" value="A"> a) Marketing no diferenciado</label>
+  <label><input type="radio" name="qf12" value="B"> b) Marketing diferenciado</label>
+  <label><input type="radio" name="qf12" value="C"> c) Marketing concentrado</label>
+  <label><input type="radio" name="qf12" value="D"> d) Marketing global</label>
+</div>
+<div class="q-feedback" id="fbf12"></div>
+</div>
+
+<!-- Q13 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 13</span>
+<span class="qtopic">Unidad 8</span>
+<p>Los tres niveles del producto, en orden creciente de amplitud, son:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf13" value="A"> a) Producto aumentado - Producto real - Beneficio central</label>
+  <label><input type="radio" name="qf13" value="B"> b) Beneficio central - Producto real - Producto aumentado</label>
+  <label><input type="radio" name="qf13" value="C"> c) Producto real - Beneficio central - Producto aumentado</label>
+  <label><input type="radio" name="qf13" value="D"> d) Beneficio central - Producto aumentado - Producto real</label>
+</div>
+<div class="q-feedback" id="fbf13"></div>
+</div>
+
+<!-- Q14 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 14</span>
+<span class="qtopic">Unidad 8</span>
+<p>El "precio objetivo" se calcula como:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf14" value="A"> a) Precio técnico x (1 + margen deseado)</label>
+  <label><input type="radio" name="qf14" value="B"> b) Precio técnico / (1 - margen deseado)</label>
+  <label><input type="radio" name="qf14" value="C"> c) Costo directo + cargas de estructura</label>
+  <label><input type="radio" name="qf14" value="D"> d) Precio umbral x margen deseado</label>
+</div>
+<div class="q-feedback" id="fbf14"></div>
+</div>
+
+<!-- Q15 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 15</span>
+<span class="qtopic">Unidad 8</span>
+<p>La "C" de Lauterborn que reemplaza a la "P" de Plaza (distribución) es Comunicación.</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf15" value="V"> Verdadero</label>
+  <label><input type="radio" name="qf15" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fbf15"></div>
+</div>
+
+<!-- Q16 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 16</span>
+<span class="qtopic">Unidad 8</span>
+<p>En distribución, una empresa que busca presencia en todos los puntos de venta posibles aplica distribución:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf16" value="A"> a) Exclusiva</label>
+  <label><input type="radio" name="qf16" value="B"> b) Selectiva</label>
+  <label><input type="radio" name="qf16" value="C"> c) Intensiva</label>
+  <label><input type="radio" name="qf16" value="D"> d) Directa</label>
+</div>
+<div class="q-feedback" id="fbf16"></div>
+</div>
+
+<!-- Q17 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 17</span>
+<span class="qtopic">Integrador U5 + U8</span>
+<p>Si el responsable de marketing quiere apelar a la necesidad de "estima" (nivel 4 de Maslow), la estrategia de comunicación más coherente sería:</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf17" value="A"> a) Resaltar el precio bajo y la accesibilidad del producto</label>
+  <label><input type="radio" name="qf17" value="B"> b) Comunicar seguridad y protección ante riesgos</label>
+  <label><input type="radio" name="qf17" value="C"> c) Asociar la marca con éxito, reconocimiento y estatus social</label>
+  <label><input type="radio" name="qf17" value="D"> d) Destacar las características nutricionales del producto</label>
+</div>
+<div class="q-feedback" id="fbf17"></div>
+</div>
+
+<!-- Q18 -->
+<div class="exam-q">
+<span class="qnum">Pregunta 18</span>
+<span class="qtopic">Integrador U6 + U7 + U8</span>
+<p>Una empresa identifica un nicho de mercado sin atender, desarrolla un producto muy especializado y construye barreras de entrada mediante imagen de marca y costos de transferencia. ¿Qué combinación de estrategias está aplicando?</p>
+<div class="exam-options">
+  <label><input type="radio" name="qf18" value="A"> a) Marketing no diferenciado + ventaja competitiva interna</label>
+  <label><input type="radio" name="qf18" value="B"> b) Marketing concentrado + ventaja competitiva externa + barreras de entrada</label>
+  <label><input type="radio" name="qf18" value="C"> c) Marketing diferenciado + liderazgo en costos</label>
+  <label><input type="radio" name="qf18" value="D"> d) Marketing global + distribución exclusiva</label>
+</div>
+<div class="q-feedback" id="fbf18"></div>
+</div>
+
+<button class="exam-btn" onclick="checkFinal()">Ver resultados del examen</button>
+
+<div class="exam-result" id="finalResult">
+  <span class="score" id="finalScore"></span>
+  <span class="score-label" id="finalLabel"></span>
+  <div class="progress-bar"><div class="progress-fill" id="finalBar"></div></div>
+</div>
+
+</div><!-- .exam-section -->
+
+
+<footer>Marketing · Final Integrador · UCES · U1 a U8</footer>
+
+</div>
+
+<script>
+const answersF = {
+  qf1:  {correct:'F', fb:'Falso. La definición de Kotler y Armstrong establece que el marketing crea valor para los clientes Y establece relaciones sólidas con ellos para obtener valor A CAMBIO. El objetivo no es solo maximizar ganancias sino el intercambio de valor mutuo.'},
+  qf2:  {correct:'B', fb:'Correcto. La "miopía del marketing" (Theodore Levitt) describe la tendencia de las empresas a centrarse en el producto en sí mismo, en lugar de en la necesidad que satisfacen. Ejemplo clásico: los ferrocarriles creyeron que estaban en el negocio de los trenes, no del transporte.'},
+  qf3:  {correct:'B', fb:'Correcto. En la Matriz de Ansoff, "desarrollo de productos" = nuevos productos en mercados actuales. "Desarrollo de mercados" = productos actuales en nuevos mercados. "Penetración" = productos actuales en mercados actuales. "Diversificación" = nuevos productos en nuevos mercados.'},
+  qf4:  {correct:'F', fb:'Falso. La estrategia de diferenciación de Porter busca dotar al producto de características únicas percibidas como valiosas, justificando un precio premium. El liderazgo en COSTOS es la estrategia que busca ser el productor de menor costo.'},
+  qf5:  {correct:'B', fb:'Correcto. La pirámide de Maslow: Nivel 1: Fisiológicas. Nivel 2: Seguridad. Nivel 3: Sociales/Pertenencia. Nivel 4: Estima/Reconocimiento. Nivel 5: Autorrealización.'},
+  qf6:  {correct:'V', fb:'Verdadero. En la reducción de disonancia, el involucramiento es alto pero las marcas tienen pocas diferencias. El consumidor actúa rápido (compra) y luego busca información para confirmar que eligió bien. La comunicación post-compra es clave.'},
+  qf7:  {correct:'C', fb:'Correcto. Motivación es un factor PSICOLÓGICO. Clase social es CULTURAL. Grupos de referencia es SOCIAL. Estilo de vida es PERSONAL. Los cuatro grupos son cultural, social, personal y psicológico.'},
+  qf8:  {correct:'F', fb:'Falso. La ventaja competitiva INTERNA se apoya en costos y productividad. La EXTERNA es la que se apoya en diferenciación y en el valor creado para el comprador, permitiendo un precio mayor.'},
+  qf9:  {correct:'C', fb:'Correcto. La tasa de crecimiento del PBI NO es una de las 5 Fuerzas de Porter. Las 5 fuerzas son: rivalidad entre competidores existentes, amenaza de nuevos entrantes, poder de negociación de clientes, poder de negociación de proveedores y amenaza de productos sustitutivos.'},
+  qf10: {correct:'B', fb:'Correcto. Para que la diferenciación sea rentable, el precio adicional que el mercado tolera debe SUPERAR el costo adicional de producir esa diferenciación. Si el costo es mayor que el precio extra, la estrategia destruye valor.'},
+  qf11: {correct:'F', fb:'Falso. El marketing DIFERENCIADO opera en varios segmentos con ofertas DISTINTAS para cada uno. El que diseña una sola oferta estándar para todo el mercado es el marketing NO diferenciado.'},
+  qf12: {correct:'C', fb:'Correcto. El marketing CONCENTRADO es ideal para empresas con recursos limitados: en lugar de distribuirse en muchos segmentos, foca todo el esfuerzo en uno para alcanzar una posición fuerte, aunque eso implica mayor dependencia de ese segmento.'},
+  qf13: {correct:'B', fb:'Correcto. Los tres niveles del producto de menor a mayor amplitud: Nivel 1 = Beneficio central (lo que el cliente busca satisfacer). Nivel 2 = Producto real (características físicas). Nivel 3 = Producto aumentado (servicios adicionales: garantía, instalación, post-venta).'},
+  qf14: {correct:'B', fb:'Correcto. Precio objetivo = Precio técnico / (1 - margen deseado). El margen deseado se expresa como fracción del precio de venta. Por ejemplo: si el precio técnico es $100 y se desea un margen del 20%, el precio objetivo = $100 / (1 - 0,20) = $125.'},
+  qf15: {correct:'F', fb:'Falso. La "C" que reemplaza a Plaza (distribución) es CONVENIENCIA (cómo llegar mejor al cliente). La "C" de Comunicación reemplaza a Promoción. Las 4C son: Consumidor, Costo, Conveniencia y Comunicación.'},
+  qf16: {correct:'C', fb:'Correcto. La distribución INTENSIVA busca presencia en todos los puntos de venta posibles (Coca-Cola, cigarrillos). La SELECTIVA usa un número limitado de puntos. La EXCLUSIVA elige un único distribuidor por zona.'},
+  qf17: {correct:'C', fb:'Correcto. Las necesidades de estima (nivel 4 de Maslow) se vinculan con reconocimiento, logro y reputación. La comunicación más coherente asocia la marca con éxito y estatus. Las alusiones a precio bajo apuntan a lo fisiológico; las de seguridad apuntan al nivel 2; las nutricionales al nivel 1.'},
+  qf18: {correct:'B', fb:'Correcto. La empresa está aplicando: Marketing CONCENTRADO (foco en un nicho sin atender), ventaja competitiva EXTERNA (diferenciación por especialización de producto) y construcción de BARRERAS DE ENTRADA (imagen de marca y costos de transferencia para defenderse de competidores). Es un caso típico de estrategia de nicho con barreras.'}
+};
+
+function checkFinal() {
+  let score = 0;
+  const total = Object.keys(answersF).length;
+  Object.keys(answersF).forEach(key => {
+    const sel = document.querySelector('input[name="'+key+'"]:checked');
+    const num = key.replace('qf','');
+    const fb = document.getElementById('fbf'+num);
+    fb.style.display = 'block';
+    if (sel && sel.value === answersF[key].correct) {
+      score++;
+      fb.className = 'q-feedback q-correct';
+      fb.textContent = answersF[key].fb;
+    } else {
+      fb.className = 'q-feedback q-wrong';
+      fb.textContent = (sel ? 'Incorrecto. ' : 'Sin responder. ') + answersF[key].fb;
+    }
+  });
+  const pct = Math.round(score / total * 100);
+  const r = document.getElementById('finalResult');
+  r.style.display = 'block';
+  document.getElementById('finalScore').textContent = score + ' / ' + total;
+  document.getElementById('finalLabel').textContent =
+    pct >= 80 ? 'Excelente. Estás listo para el final.' :
+    pct >= 60 ? 'Bien. Repasá las que fallaste y volvé a intentar.' :
+    'Necesitás repasar. Revisá las unidades con más errores.';
+  document.getElementById('finalBar').style.width = pct + '%';
+  r.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>

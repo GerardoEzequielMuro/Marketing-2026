@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing - U5 Comportamiento del Consumidor | UCES</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:#fafafa;color:#1a1a1a;line-height:1.7;font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(250,250,250,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid #e5e5e5;padding:12px 0;
+}
+.nav-inner{
+  max-width:780px;margin:0 auto;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.nav-title{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:20px;overflow-x:auto;font-size:13px}
+.nav-links a{color:#666;text-decoration:none;white-space:nowrap;transition:color .15s}
+.nav-links a:hover{color:#1a1a1a}
+.container{max-width:780px;margin:0 auto;padding:90px 32px 80px}
+h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;color:#1a1a1a;line-height:1.2}
+.subtitle{color:#666;font-size:15px;margin-bottom:40px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:56px 0 16px;color:#1a1a1a;line-height:1.3;padding-top:24px;border-top:1px solid #e5e5e5}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+h3{font-size:17px;font-weight:600;margin:28px 0 10px;color:#1a1a1a}
+h4{font-size:15px;font-weight:600;margin:18px 0 6px;color:#1a1a1a}
+p{margin:10px 0;color:#333}
+strong{color:#1a1a1a;font-weight:600}
+em{color:#333}
+ul,ol{margin:10px 0;padding-left:22px;color:#333}
+li{margin:4px 0}
+blockquote{margin:16px 0;padding:4px 0 4px 16px;border-left:2px solid #1a1a1a;color:#555;font-style:italic}
+blockquote .author{display:block;margin-top:8px;font-size:13px;color:#888;font-style:normal;font-weight:500}
+.box{border:1px solid #e5e5e5;padding:16px 20px;margin:16px 0;background:#fff;border-radius:2px}
+.box h4{margin-top:0}
+.highlight{background:#f5f5f5;padding:16px 20px;margin:16px 0;border-left:2px solid #1a1a1a;border-radius:2px}
+.highlight p:first-child{margin-top:0}
+.highlight p:last-child{margin-bottom:0}
+.highlight .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:6px;display:block}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;border:1px solid #e5e5e5;background:#fff}
+th{background:#f5f5f5;text-align:left;padding:10px 12px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#1a1a1a;border-bottom:1px solid #e5e5e5}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top;color:#333}
+tr:last-child td{border-bottom:none}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+footer{margin-top:80px;padding-top:24px;border-top:1px solid #e5e5e5;color:#888;font-size:13px;text-align:center}
+/* Quiz styles */
+.quiz-section{margin:32px 0;border:1px solid #e5e5e5;padding:24px;background:#fff;border-radius:2px}
+.quiz-section h3{margin-top:0;margin-bottom:20px}
+.quiz-q{margin-bottom:20px}
+.quiz-q p{font-weight:600;color:#1a1a1a;margin-bottom:10px}
+.quiz-options label{display:block;padding:8px 12px;margin:4px 0;border:1px solid #e5e5e5;cursor:pointer;font-size:14px;color:#333;transition:background .1s}
+.quiz-options label:hover{background:#f5f5f5}
+.quiz-options input{margin-right:8px}
+.quiz-btn{display:inline-block;padding:10px 24px;background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.02em;margin-top:16px}
+.quiz-btn:hover{background:#333}
+.quiz-result{margin-top:16px;padding:12px 16px;display:none;background:#f5f5f5;border-left:2px solid #1a1a1a;font-size:14px}
+.q-feedback{font-size:13px;padding:6px 10px;margin-top:6px;display:none}
+.q-correct{background:#f0f0f0;border-left:2px solid #1a1a1a;color:#1a1a1a}
+.q-wrong{background:#f5f5f5;border-left:2px solid #888;color:#333}
+/* Drag-drop */
+.drag-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.drag-list{border:1px solid #e5e5e5;padding:12px;min-height:120px;background:#fff}
+.drag-list h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#666}
+.drag-item{padding:8px 12px;margin:4px 0;background:#f5f5f5;border:1px solid #e5e5e5;cursor:grab;font-size:14px;color:#333;user-select:none}
+.drag-item.dragging{opacity:.5}
+.drag-list.over{background:#f0f0f0;border-color:#1a1a1a}
+.drag-check-btn{padding:8px 18px;background:#1a1a1a;color:#fff;border:none;cursor:pointer;font-size:13px;margin-top:12px}
+.drag-result{margin-top:8px;font-size:13px;padding:8px 12px;background:#f5f5f5;display:none}
+@media(max-width:640px){
+  body{font-size:15px}
+  .container{padding:80px 20px 60px}
+  .nav-inner{padding:0 20px;gap:12px}
+  .nav-links{gap:14px;font-size:12px}
+  h1{font-size:26px}
+  h2{font-size:20px;margin-top:40px}
+  h3{font-size:16px}
+  table{font-size:13px}
+  th,td{padding:8px 10px}
+  .grid-2{grid-template-columns:1fr}
+  .drag-container{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-title">Marketing · Parcial 2</div>
+    <div class="nav-links">
+      <a href="index.html">Parcial 1</a>
+      <a href="u5.html">U5</a>
+      <a href="u6.html">U6</a>
+      <a href="u7.html">U7</a>
+      <a href="u8.html">U8</a>
+      <a href="final.html">Final</a>
+      <a href="#maslow">Maslow</a>
+      <a href="#modelo">Modelo E-R</a>
+      <a href="#factores">Factores</a>
+      <a href="#roles">Roles</a>
+      <a href="#tipos">Tipos compra</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#quiz5">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<h1>Unidad 5: Motivaciones y Comportamiento del Consumidor</h1>
+<p class="subtitle">UCES · Marketing · Apunte de cátedra</p>
+
+<div class="highlight" style="margin-top:32px">
+<span class="label">Temario</span>
+<p>Pirámide de Maslow · Modelo estímulo-respuesta · Factores que influyen en el comportamiento · Roles en la decisión de compra · Tipos de comportamiento · Proceso de decisión de compra (5 etapas).</p>
+</div>
+
+
+<h2 style="text-transform:uppercase;font-size:14px;letter-spacing:.12em;color:#888;margin-top:56px;border-top:none;padding-top:0;font-weight:600">Unidad 5</h2>
+
+
+<h2 id="maslow">1. Pirámide de Maslow</h2>
+
+<p>Abraham Maslow propuso que las necesidades humanas se organizan en una jerarquía de cinco niveles. Las personas satisfacen las necesidades de un nivel antes de pasar al siguiente.</p>
+
+<div class="highlight">
+<span class="label">Concepto clave</span>
+<p>La pirámide va de necesidades <strong>básicas (fisiológicas)</strong> en la base hasta la <strong>autorrealización</strong> en el vértice. El marketing debe identificar en qué nivel se encuentra el consumidor objetivo para orientar la propuesta de valor.</p>
+</div>
+
+<!-- SVG: Pirámide de Maslow -->
+<div style="margin:24px 0;text-align:center">
+<svg width="500" height="310" viewBox="0 0 500 310" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <!-- Nivel 5: Autorrealización -->
+  <polygon points="250,10 210,62 290,62" fill="#1a1a1a"/>
+  <text x="250" y="42" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif">Autorrealización</text>
+  <!-- Nivel 4: Estima -->
+  <polygon points="210,66 175,118 325,118 290,66" fill="#444"/>
+  <text x="250" y="97" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif">Estima / Reconocimiento</text>
+  <!-- Nivel 3: Sociales -->
+  <polygon points="175,122 140,174 360,174 325,122" fill="#666"/>
+  <text x="250" y="153" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif">Sociales / Pertenencia</text>
+  <!-- Nivel 2: Seguridad -->
+  <polygon points="140,178 105,230 395,230 360,178" fill="#888"/>
+  <text x="250" y="209" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif">Seguridad</text>
+  <!-- Nivel 1: Fisiológicas -->
+  <polygon points="105,234 70,286 430,286 395,234" fill="#aaa"/>
+  <text x="250" y="265" text-anchor="middle" font-size="11" fill="#fff" font-family="sans-serif">Necesidades Fisiológicas</text>
+  <!-- Labels derecha -->
+  <text x="438" y="42" font-size="10" fill="#888" font-family="sans-serif">Nivel 5</text>
+  <text x="438" y="98" font-size="10" fill="#888" font-family="sans-serif">Nivel 4</text>
+  <text x="438" y="153" font-size="10" fill="#888" font-family="sans-serif">Nivel 3</text>
+  <text x="438" y="209" font-size="10" fill="#888" font-family="sans-serif">Nivel 2</text>
+  <text x="438" y="265" font-size="10" fill="#888" font-family="sans-serif">Nivel 1</text>
+</svg>
+</div>
+
+<table>
+<thead><tr><th>Nivel</th><th>Necesidad</th><th>Ejemplos de productos/servicios</th></tr></thead>
+<tbody>
+<tr><td>5</td><td>Autorrealización</td><td>Cursos de posgrado, viajes de aventura, proyectos creativos</td></tr>
+<tr><td>4</td><td>Estima y reconocimiento</td><td>Marcas de lujo, ropa de diseño, premios, reconocimientos</td></tr>
+<tr><td>3</td><td>Sociales y pertenencia</td><td>Redes sociales, clubes, servicios de mensajería, planes familiares</td></tr>
+<tr><td>2</td><td>Seguridad</td><td>Seguros, alarmas, cuentas de ahorro, alimentos orgánicos</td></tr>
+<tr><td>1</td><td>Fisiológicas</td><td>Alimentos, agua, ropa básica, vivienda</td></tr>
+</tbody>
+</table>
+
+
+<h2 id="modelo">2. Modelo Estímulo-Respuesta</h2>
+
+<p>El modelo estímulo-respuesta (o "caja negra del comprador") explica cómo los estímulos externos se procesan dentro del comprador para producir respuestas observables.</p>
+
+<!-- SVG: Modelo Estímulo-Respuesta -->
+<div style="margin:24px 0;text-align:center">
+<svg width="560" height="120" viewBox="0 0 560 120" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <!-- Caja Estímulos -->
+  <rect x="10" y="25" width="130" height="70" fill="#f5f5f5" stroke="#e5e5e5"/>
+  <text x="75" y="48" text-anchor="middle" font-size="11" font-weight="600" font-family="sans-serif" fill="#1a1a1a">Estímulos</text>
+  <text x="75" y="63" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">4P: producto,</text>
+  <text x="75" y="75" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">precio, plaza,</text>
+  <text x="75" y="87" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">promoción + entorno</text>
+  <!-- Flecha -->
+  <line x1="145" y1="60" x2="175" y2="60" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Caja negra -->
+  <rect x="180" y="20" width="200" height="80" fill="#1a1a1a"/>
+  <text x="280" y="48" text-anchor="middle" font-size="11" font-weight="600" font-family="sans-serif" fill="#fff">Caja negra del comprador</text>
+  <text x="280" y="63" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#aaa">Características + proceso</text>
+  <text x="280" y="75" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#aaa">de decisión de compra</text>
+  <text x="280" y="87" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#aaa">(factores internos)</text>
+  <!-- Flecha -->
+  <line x1="385" y1="60" x2="415" y2="60" stroke="#1a1a1a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <!-- Caja Respuestas -->
+  <rect x="420" y="25" width="130" height="70" fill="#f5f5f5" stroke="#e5e5e5"/>
+  <text x="485" y="48" text-anchor="middle" font-size="11" font-weight="600" font-family="sans-serif" fill="#1a1a1a">Respuestas</text>
+  <text x="485" y="63" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">Elección producto,</text>
+  <text x="485" y="75" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">marca, distribuidor,</text>
+  <text x="485" y="87" text-anchor="middle" font-size="10" font-family="sans-serif" fill="#666">cantidad, momento</text>
+  <!-- Def flecha -->
+  <defs>
+    <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<p>El marketing no puede controlar la caja negra, pero sí puede diseñar los estímulos para orientar la respuesta deseada. Por eso es fundamental comprender los factores que intervienen en el proceso interno del comprador.</p>
+
+
+<h2 id="factores">3. Factores que influyen en el comportamiento</h2>
+
+<p>Cuatro grandes grupos de factores inciden en las decisiones de compra del consumidor.</p>
+
+<div class="grid-2">
+<div class="box">
+<h4>Culturales</h4>
+<ul>
+<li><strong>Cultura:</strong> conjunto de valores, percepciones y comportamientos básicos aprendidos en la familia y la sociedad</li>
+<li><strong>Subcultura:</strong> grupos con sistemas de valores propios (nacionalidades, religiones, regiones)</li>
+<li><strong>Clase social:</strong> divisiones jerárquicas con valores, intereses y comportamientos similares</li>
+</ul>
+</div>
+<div class="box">
+<h4>Sociales</h4>
+<ul>
+<li><strong>Grupos de pertenencia:</strong> grupos a los que el individuo pertenece y que influyen directamente</li>
+<li><strong>Grupos de referencia:</strong> grupos que sirven como punto de comparación</li>
+<li><strong>Familia:</strong> la organización de compra de consumo más influyente</li>
+<li><strong>Roles y estatus:</strong> posición del individuo en grupos</li>
+</ul>
+</div>
+<div class="box">
+<h4>Personales</h4>
+<ul>
+<li><strong>Edad y etapa del ciclo de vida</strong></li>
+<li><strong>Ocupación y situación económica</strong></li>
+<li><strong>Estilo de vida (VALS):</strong> actividades, intereses y opiniones</li>
+<li><strong>Personalidad y autoconcepto</strong></li>
+</ul>
+</div>
+<div class="box">
+<h4>Psicológicos</h4>
+<ul>
+<li><strong>Motivación:</strong> necesidad con suficiente intensidad para impulsar la acción</li>
+<li><strong>Percepción:</strong> proceso de selección, organización e interpretación de información</li>
+<li><strong>Aprendizaje:</strong> cambios en conducta por experiencia</li>
+<li><strong>Creencias y actitudes</strong></li>
+</ul>
+</div>
+</div>
+
+<div class="highlight">
+<span class="label">Para el examen</span>
+<p>Los factores culturales son los de <strong>mayor amplitud</strong>; los psicológicos son los más <strong>individuales e internos</strong>. La motivación (base de Maslow) es el factor psicológico clave.</p>
+</div>
+
+
+<h2 id="roles">4. Roles en la decisión de compra</h2>
+
+<p>En una misma compra pueden intervenir hasta cinco roles diferentes, que no siempre recaen en la misma persona.</p>
+
+<table>
+<thead><tr><th>Rol</th><th>Definición</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Iniciador</strong></td><td>Quien primero sugiere la idea de comprar el producto</td><td>El hijo que pide una tablet</td></tr>
+<tr><td><strong>Influyente</strong></td><td>Quien tiene influencia en la decisión final</td><td>Un amigo que recomienda una marca</td></tr>
+<tr><td><strong>Resolutivo</strong></td><td>Quien toma la decisión final (qué, cómo, dónde comprar)</td><td>El padre que decide el modelo</td></tr>
+<tr><td><strong>Comprador</strong></td><td>Quien realiza la compra efectiva</td><td>La madre que va al local</td></tr>
+<tr><td><strong>Usuario</strong></td><td>Quien usa o consume el producto</td><td>El hijo que usa la tablet</td></tr>
+</tbody>
+</table>
+
+<p>Identificar correctamente a cada rol es fundamental para dirigir los mensajes de comunicación al actor adecuado.</p>
+
+
+<h2 id="tipos">5. Tipos de comportamiento de compra</h2>
+
+<p>El comportamiento varía según el <strong>nivel de involucramiento</strong> del comprador y las <strong>diferencias entre marcas</strong>.</p>
+
+<table>
+<thead><tr><th>Tipo</th><th>Involucramiento</th><th>Diferencias entre marcas</th><th>Ejemplo</th></tr></thead>
+<tbody>
+<tr><td><strong>Comportamiento complicado</strong></td><td>Alto</td><td>Significativas</td><td>Computadora, auto</td></tr>
+<tr><td><strong>Reducción de disonancia</strong></td><td>Alto</td><td>Pocas</td><td>Alfombra, herramientas</td></tr>
+<tr><td><strong>Compras habituales</strong></td><td>Bajo</td><td>Pocas</td><td>Sal, azúcar</td></tr>
+<tr><td><strong>Búsqueda de variedad</strong></td><td>Bajo</td><td>Significativas</td><td>Galletitas, yogur</td></tr>
+</tbody>
+</table>
+
+<div class="highlight">
+<span class="label">Detalle clave: disonancia cognitiva</span>
+<p>En el comportamiento de "reducción de disonancia", el consumidor actúa primero (compra) y luego busca información para confirmar que tomó la decisión correcta. La comunicación post-compra es determinante en este tipo.</p>
+</div>
+
+
+<h2 id="proceso">6. Proceso de decisión de compra (5 etapas)</h2>
+
+<p>El proceso completo consta de cinco etapas. En compras rutinarias el consumidor puede saltear algunas; en compras nuevas o complejas las recorre todas.</p>
+
+<!-- SVG: Proceso de decisión -->
+<div style="margin:24px 0;text-align:center">
+<svg width="560" height="80" viewBox="0 0 560 80" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+  <defs>
+    <marker id="ar2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+    </marker>
+  </defs>
+  <!-- Etapa 1 -->
+  <rect x="10" y="20" width="90" height="40" fill="#1a1a1a" rx="2"/>
+  <text x="55" y="37" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Reconocimiento</text>
+  <text x="55" y="50" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">necesidad</text>
+  <!-- flecha -->
+  <line x1="102" y1="40" x2="112" y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <!-- Etapa 2 -->
+  <rect x="115" y="20" width="90" height="40" fill="#444" rx="2"/>
+  <text x="160" y="37" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Búsqueda</text>
+  <text x="160" y="50" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">de información</text>
+  <!-- flecha -->
+  <line x1="207" y1="40" x2="217" y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <!-- Etapa 3 -->
+  <rect x="220" y="20" width="90" height="40" fill="#666" rx="2"/>
+  <text x="265" y="37" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Evaluación</text>
+  <text x="265" y="50" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">alternativas</text>
+  <!-- flecha -->
+  <line x1="312" y1="40" x2="322" y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <!-- Etapa 4 -->
+  <rect x="325" y="20" width="90" height="40" fill="#888" rx="2"/>
+  <text x="370" y="37" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Decisión</text>
+  <text x="370" y="50" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">de compra</text>
+  <!-- flecha -->
+  <line x1="417" y1="40" x2="427" y2="40" stroke="#888" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <!-- Etapa 5 -->
+  <rect x="430" y="20" width="120" height="40" fill="#aaa" rx="2"/>
+  <text x="490" y="37" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">Comportamiento</text>
+  <text x="490" y="50" text-anchor="middle" font-size="9" fill="#fff" font-family="sans-serif">post-compra</text>
+</svg>
+</div>
+
+<div class="box">
+<h4>Etapa 1: Reconocimiento de la necesidad</h4>
+<p>El proceso comienza cuando el comprador reconoce un problema o necesidad, ya sea por un estímulo interno (hambre, sed) o externo (un aviso publicitario, la recomendación de un amigo).</p>
+</div>
+
+<div class="box">
+<h4>Etapa 2: Búsqueda de información</h4>
+<p>El consumidor motivado busca información. Fuentes: <strong>personales</strong> (familia, amigos), <strong>comerciales</strong> (publicidad, vendedores), <strong>públicas</strong> (medios, buscadores), <strong>experimentales</strong> (uso previo del producto). La empresa debe estar presente en las fuentes que el consumidor consulta.</p>
+</div>
+
+<div class="box">
+<h4>Etapa 3: Evaluación de alternativas</h4>
+<p>El consumidor compara las opciones según atributos relevantes. Cada atributo recibe un peso diferente según el consumidor. El objetivo del marketing es que la marca sea parte del <em>conjunto evocado</em> (opciones consideradas).</p>
+</div>
+
+<div class="box">
+<h4>Etapa 4: Decisión de compra</h4>
+<p>Generalmente el consumidor compra la marca preferida, pero pueden intervenir dos factores: la actitud de otros (una persona influyente que expresa una opinión negativa) o factores situacionales imprevistos (pérdida de trabajo, urgencia).</p>
+</div>
+
+<div class="box">
+<h4>Etapa 5: Comportamiento post-compra</h4>
+<p>Determinado por la relación entre las <strong>expectativas del consumidor</strong> y el <strong>desempeño percibido del producto</strong>. Si el desempeño es menor a las expectativas, hay insatisfacción; si las supera, hay deleite. La <strong>disonancia cognitiva</strong> es la incomodidad post-compra que lleva al consumidor a buscar información que confirme su decisión.</p>
+</div>
+
+<blockquote>
+"Los mercadólogos inteligentes no solo quieren satisfacer al cliente, sino deleitarlo."
+<span class="author">Kotler y Armstrong</span>
+</blockquote>
+
+
+<!-- ACTIVIDAD: Drag-drop clasificar factores -->
+<h2>Actividad: Clasificá los factores</h2>
+<p>Arrastrá cada factor al grupo que corresponde.</p>
+
+<div id="drag-app">
+  <div class="drag-container">
+    <div class="drag-list" id="drag-source">
+      <h4>Factores (arrastrá)</h4>
+      <div class="drag-item" draggable="true" data-id="1" data-target="cultural">Clase social</div>
+      <div class="drag-item" draggable="true" data-id="2" data-target="social">Grupos de referencia</div>
+      <div class="drag-item" draggable="true" data-id="3" data-target="personal">Estilo de vida (VALS)</div>
+      <div class="drag-item" draggable="true" data-id="4" data-target="psicologico">Motivación</div>
+      <div class="drag-item" draggable="true" data-id="5" data-target="cultural">Subcultura</div>
+      <div class="drag-item" draggable="true" data-id="6" data-target="psicologico">Creencias y actitudes</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="drag-list" id="drop-cultural"><h4>Cultural</h4></div>
+      <div class="drag-list" id="drop-social"><h4>Social</h4></div>
+      <div class="drag-list" id="drop-personal"><h4>Personal</h4></div>
+      <div class="drag-list" id="drop-psicologico"><h4>Psicológico</h4></div>
+    </div>
+  </div>
+  <button class="drag-check-btn" onclick="checkDrag()">Verificar</button>
+  <div class="drag-result" id="drag-result"></div>
+</div>
+
+
+<!-- QUIZ U5 -->
+<div class="quiz-section" id="quiz5">
+<h3>Quiz: Unidad 5</h3>
+
+<div class="quiz-q" id="q5_1">
+<p>1. Según Maslow, las necesidades de estima corresponden al nivel 3 de la pirámide.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_1" value="V"> Verdadero</label>
+  <label><input type="radio" name="q5_1" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb5_1"></div>
+</div>
+
+<div class="quiz-q" id="q5_2">
+<p>2. En el modelo estímulo-respuesta, la empresa puede controlar directamente la "caja negra" del consumidor.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_2" value="V"> Verdadero</label>
+  <label><input type="radio" name="q5_2" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb5_2"></div>
+</div>
+
+<div class="quiz-q" id="q5_3">
+<p>3. El "comprador" es quien toma la decisión final de qué producto adquirir.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_3" value="V"> Verdadero</label>
+  <label><input type="radio" name="q5_3" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb5_3"></div>
+</div>
+
+<div class="quiz-q" id="q5_4">
+<p>4. El comportamiento de "búsqueda de variedad" implica alto involucramiento del consumidor.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_4" value="V"> Verdadero</label>
+  <label><input type="radio" name="q5_4" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb5_4"></div>
+</div>
+
+<div class="quiz-q" id="q5_5">
+<p>5. ¿Cuál es el primer paso del proceso de decisión de compra?</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_5" value="A"> a) Búsqueda de información</label>
+  <label><input type="radio" name="q5_5" value="B"> b) Reconocimiento de la necesidad</label>
+  <label><input type="radio" name="q5_5" value="C"> c) Evaluación de alternativas</label>
+  <label><input type="radio" name="q5_5" value="D"> d) Comportamiento post-compra</label>
+</div>
+<div class="q-feedback" id="fb5_5"></div>
+</div>
+
+<div class="quiz-q" id="q5_6">
+<p>6. La disonancia cognitiva ocurre principalmente:</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_6" value="A"> a) Antes de reconocer la necesidad</label>
+  <label><input type="radio" name="q5_6" value="B"> b) Durante la evaluación de alternativas</label>
+  <label><input type="radio" name="q5_6" value="C"> c) Después de realizada la compra</label>
+  <label><input type="radio" name="q5_6" value="D"> d) Al momento de pagar</label>
+</div>
+<div class="q-feedback" id="fb5_6"></div>
+</div>
+
+<div class="quiz-q" id="q5_7">
+<p>7. Los factores culturales son los de mayor alcance e influencia en el comportamiento del consumidor.</p>
+<div class="quiz-options">
+  <label><input type="radio" name="q5_7" value="V"> Verdadero</label>
+  <label><input type="radio" name="q5_7" value="F"> Falso</label>
+</div>
+<div class="q-feedback" id="fb5_7"></div>
+</div>
+
+<button class="quiz-btn" onclick="checkQuiz5()">Ver resultados</button>
+<div class="quiz-result" id="result5"></div>
+</div>
+
+
+<footer>Marketing · Segundo Parcial · UCES · U5 Comportamiento del Consumidor</footer>
+
+</div><!-- .container -->
+
+<script>
+// --- DRAG & DROP ---
+let draggedItem = null;
+document.querySelectorAll('.drag-item').forEach(item => {
+  item.addEventListener('dragstart', () => { draggedItem = item; item.classList.add('dragging'); });
+  item.addEventListener('dragend', () => { item.classList.remove('dragging'); draggedItem = null; });
+});
+document.querySelectorAll('.drag-list').forEach(list => {
+  list.addEventListener('dragover', e => { e.preventDefault(); list.classList.add('over'); });
+  list.addEventListener('dragleave', () => list.classList.remove('over'));
+  list.addEventListener('drop', e => {
+    e.preventDefault();
+    list.classList.remove('over');
+    if (draggedItem) list.appendChild(draggedItem);
+  });
+});
+function checkDrag() {
+  const items = document.querySelectorAll('.drag-item');
+  let correct = 0;
+  items.forEach(item => {
+    const parent = item.parentElement.id;
+    const expected = 'drop-' + item.dataset.target;
+    if (parent === expected) correct++;
+  });
+  const r = document.getElementById('drag-result');
+  r.style.display = 'block';
+  r.textContent = correct + ' de 6 correctos. ' + (correct === 6 ? '¡Perfecto! Todos bien ubicados.' : 'Revisá los mal colocados y volvé a intentar.');
+}
+
+// --- QUIZ U5 ---
+const answers5 = {
+  q5_1: {correct:'F', fb:'Falso. Las necesidades de estima corresponden al nivel 4. El nivel 3 es el de necesidades sociales y de pertenencia.'},
+  q5_2: {correct:'F', fb:'Falso. La empresa NO puede controlar la caja negra directamente. Solo puede diseñar los estímulos externos.'},
+  q5_3: {correct:'F', fb:'Falso. El comprador es quien realiza la compra, pero el que decide qué comprar es el "resolutivo".'},
+  q5_4: {correct:'F', fb:'Falso. La búsqueda de variedad implica BAJO involucramiento con diferencias significativas entre marcas (ejemplo: galletitas).'},
+  q5_5: {correct:'B', fb:'Correcto. El proceso siempre arranca con el reconocimiento de la necesidad, ya sea por estímulo interno o externo.'},
+  q5_6: {correct:'C', fb:'Correcto. La disonancia cognitiva es la incomodidad que siente el comprador DESPUÉS de la compra, buscando confirmar que tomó la decisión correcta.'},
+  q5_7: {correct:'V', fb:'Verdadero. Los factores culturales (cultura, subcultura, clase social) tienen el alcance más amplio sobre el comportamiento del consumidor.'}
+};
+function checkQuiz5() {
+  let score = 0;
+  Object.keys(answers5).forEach(key => {
+    const sel = document.querySelector('input[name="'+key+'"]:checked');
+    const fb = document.getElementById('fb'+key.slice(1));
+    fb.style.display = 'block';
+    if (sel && sel.value === answers5[key].correct) {
+      score++;
+      fb.className = 'q-feedback q-correct';
+      fb.textContent = answers5[key].fb;
+    } else {
+      fb.className = 'q-feedback q-wrong';
+      fb.textContent = (sel ? 'Incorrecto. ' : 'Sin responder. ') + answers5[key].fb;
+    }
+  });
+  const r = document.getElementById('result5');
+  r.style.display = 'block';
+  r.textContent = 'Resultado: ' + score + ' / ' + Object.keys(answers5).length + ' correctas.';
+}
+
+// Nav smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
